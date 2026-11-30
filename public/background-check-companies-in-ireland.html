@@ -478,8 +478,8 @@ details p{margin:.8rem 0 0;color:var(--gray)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 
 /* icons: inline SVG (no icon-font dependency) */
-i.bi{display:inline-flex;align-items:center;justify-content:center;font-style:normal;line-height:1}
-i.bi::before{content:none!important;display:none!important}
+i.bi:has(> svg){display:inline-flex;align-items:center;justify-content:center;font-style:normal;line-height:1}
+i.bi:has(> svg)::before{content:none!important;display:none!important}
 i.bi svg{position:static!important;left:auto!important;bottom:auto!important;width:1em!important;height:1em!important;flex:0 0 auto;fill:currentColor;overflow:visible}
 /* list icons: icon box = height of the first text line, so icon and text centre line up */
 .check-list i{width:1.2rem;height:1.7rem}
