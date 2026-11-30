@@ -249,8 +249,8 @@ site-header .country-flag { font-size: 1.2rem; }
             <li><a href="/countries/UAE" class="dropdown-item country-option" data-country="UAE" data-flag="🇦🇪"><span class="country-flag">🇦🇪</span> UAE</a></li>
             <li><a href="/countries/aus" class="dropdown-item country-option" data-country="Australia" data-flag="🇦🇺"><span class="country-flag">🇦🇺</span> Australia</a></li>
             <li><a href="/countries/uk" class="dropdown-item country-option" data-country="UK" data-flag="🇬🇧"><span class="country-flag">🇬🇧</span> UK</a></li>
-            <li><a href="/countries/singapore" class="dropdown-item country-option" data-country="Singapore" data-flag="🇸🇬"><span class="country-flag">🇸🇬</span> Singapore</a></li>
-            <li><a href="/countries/Ireland" class="dropdown-item country-option" data-country="Ireland" data-flag="🇮🇪"><span class="country-flag">🇮🇪</span> Ireland</a></li>
+            <li><a href="/background-screening-companies-in-singapore" class="dropdown-item country-option" data-country="Singapore" data-flag="🇸🇬"><span class="country-flag">🇸🇬</span> Singapore</a></li>
+            <li><a href="/background-check-companies-in-ireland" class="dropdown-item country-option" data-country="Ireland" data-flag="🇮🇪"><span class="country-flag">🇮🇪</span> Ireland</a></li>
             <li><a href="/background-verification-companies-in-canada" class="dropdown-item country-option" data-country="Canada" data-flag="🇨🇦"><span class="country-flag">🇨🇦</span> Canada</a></li>
             <li><a href="/background-verification-companies-in-malaysia" class="dropdown-item country-option" data-country="Malaysia" data-flag="🇲🇾"><span class="country-flag">🇲🇾</span> Malaysia</a></li>
             <li><a href="/background-verification-companies-in-nigeria" class="dropdown-item country-option" data-country="Nigeria" data-flag="🇳🇬"><span class="country-flag">🇳🇬</span> Nigeria</a></li>
@@ -340,8 +340,8 @@ site-header .country-flag { font-size: 1.2rem; }
       var LOCATION_PAGES = {
         USA: new RegExp(BGC + "(usa|chicago|dallas|houston|los-angeles|new-york|philadelphia|phoenix|san-antonio)$"),
         UAE: new RegExp(BGC + "(uae|abu-dhabi|ajman|dubai|fujairah|ras-al-khaimah|sharjah|umm-al-quwain)$"),
-        Ireland: new RegExp(BGC + "ireland$"),
-        Singapore: /^\/background-screening-companies-in-singapore$/
+        Ireland: /^\/(background-check-companies-in-ireland|countries\/ireland)$/,
+        Singapore: /^\/(background-screening-companies-in-singapore|countries\/singapore)$/
       };
       this.querySelectorAll(".country-option").forEach(function (a) {
         var re = LOCATION_PAGES[a.dataset.country];
