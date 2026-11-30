@@ -127,6 +127,102 @@ site-footer .footer-links a:hover {
   transform: translateX(5px);
 }
 
+/* Locations column: countries in two sub-columns; India/USA/UAE open a city menu. */
+site-footer .footer-links.footer-loc-list {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 24px;
+  row-gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+site-footer .footer-loc-list li {
+  margin: 0;
+}
+
+site-footer .footer-loc-menu a:hover {
+  transform: none;
+}
+
+site-footer .footer-loc-dd {
+  position: relative;
+}
+
+site-footer .footer-loc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gray);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+site-footer .footer-loc-btn:hover,
+site-footer .footer-loc-btn[aria-expanded="true"] {
+  color: var(--primary);
+}
+
+site-footer .footer-loc-btn i {
+  font-size: 11px;
+  transition: transform 0.2s;
+}
+
+site-footer .footer-loc-btn[aria-expanded="true"] i {
+  transform: rotate(180deg);
+}
+
+site-footer .footer-loc-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1000;
+  min-width: 190px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  text-align: left;
+}
+
+site-footer .footer-loc-menu a {
+  display: block;
+  padding: 8px 16px;
+  color: var(--dark);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+site-footer .footer-loc-menu a:hover {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+@media (max-width: 991px) {
+  site-footer .footer-links.footer-loc-list {
+    justify-content: center;
+    text-align: left;
+  }
+}
+
+@media (max-width: 767px) {
+  site-footer .footer-loc-menu {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 site-footer .footer-bottom {
   margin-top: 60px;
   padding-top: 30px;
@@ -559,6 +655,68 @@ site-footer .copyright {
 
   var YEAR = new Date().getFullYear();
 
+  // Footer "Locations" row. A country with `cities` renders as a dropdown;
+  // its own page is the first item. Paths are root-relative (see fixLinks).
+  var BGV = "/background-verification-companies-in-";
+  var BGC = "/background-check-companies-in-";
+  var LOCATIONS = [
+    { name: "India", href: BGV + "india", cities: [
+      ["Ahmedabad", BGV + "ahmedabad"],
+      ["Bengaluru", BGV + "bengaluru"],
+      ["Chennai", BGV + "chennai"],
+      ["Hyderabad", BGV + "hyderabad"],
+      ["Mumbai", BGV + "mumbai"],
+      ["Pune", BGV + "pune"]
+    ]},
+    { name: "USA", href: BGC + "usa", cities: [
+      ["Chicago", BGC + "chicago"],
+      ["Dallas", BGC + "dallas"],
+      ["Houston", BGC + "houston"],
+      ["Los Angeles", BGC + "los-angeles"],
+      ["New York", BGC + "new-york"],
+      ["Philadelphia", BGC + "philadelphia"],
+      ["Phoenix", BGC + "phoenix"],
+      ["San Antonio", BGC + "san-antonio"]
+    ]},
+    { name: "UAE", href: BGC + "uae", cities: [
+      ["Abu Dhabi", BGC + "abu-dhabi"],
+      ["Ajman", BGC + "ajman"],
+      ["Dubai", BGC + "dubai"],
+      ["Fujairah", BGC + "fujairah"],
+      ["Ras Al Khaimah", BGC + "ras-al-khaimah"],
+      ["Sharjah", BGC + "sharjah"],
+      ["Umm Al Quwain", BGC + "umm-al-quwain"]
+    ]},
+    { name: "United Kingdom", href: "/countries/uk" },
+    { name: "Australia", href: "/countries/aus" },
+    { name: "Canada", href: BGV + "canada" },
+    { name: "Ireland", href: BGC + "ireland" },
+    { name: "Singapore", href: "/background-screening-companies-in-singapore" },
+    { name: "Malaysia", href: BGV + "malaysia" },
+    { name: "Nigeria", href: BGV + "nigeria" },
+    { name: "South Africa", href: BGV + "south-africa" }
+  ];
+
+  var LOCATIONS_HTML = LOCATIONS.map(function (c, i) {
+    if (!c.cities) {
+      return '<li><a href="' + c.href + '">' + c.name + "</a></li>";
+    }
+    var id = "footer-loc-menu-" + i;
+    return (
+      '<li class="footer-loc-dd">' +
+        '<button type="button" class="footer-loc-btn" aria-expanded="false" aria-controls="' + id + '">' +
+          c.name + ' <i class="bi bi-chevron-down" aria-hidden="true"></i>' +
+        "</button>" +
+        '<ul class="footer-loc-menu" id="' + id + '" hidden>' +
+          '<li><a href="' + c.href + '"><strong>All ' + c.name + "</strong></a></li>" +
+          c.cities.map(function (city) {
+            return '<li><a href="' + city[1] + '">' + city[0] + "</a></li>";
+          }).join("") +
+        "</ul>" +
+      "</li>"
+    );
+  }).join("");
+
   var HTML = `
 <footer class="footer">
   <div class="container">
@@ -668,7 +826,7 @@ site-footer .copyright {
       </div>
 
       <!-- Solutions -->
-      <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+      <div class="col-lg col-md-6 mb-4 mb-lg-0">
 
         <div class="footer-column">
 
@@ -686,7 +844,7 @@ site-footer .copyright {
       </div>
 
       <!-- Company -->
-      <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+      <div class="col-lg col-md-6 mb-4 mb-lg-0">
 
         <h2 class="footer-heading">Company</h2>
 
@@ -700,7 +858,7 @@ site-footer .copyright {
       </div>
 
       <!-- Resources -->
-      <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+      <div class="col-lg col-md-6 mb-4 mb-lg-0">
 
         <h2 class="footer-heading">Resources</h2>
 
@@ -712,7 +870,7 @@ site-footer .copyright {
       </div>
 
       <!-- Policies -->
-      <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+      <div class="col-lg col-md-6 mb-4 mb-lg-0">
 
         <h2 class="footer-heading">Our policy</h2>
 
@@ -721,6 +879,15 @@ site-footer .copyright {
           <li><a href="/Privacy-policy-pages/terms%20-and%20-conditions">Terms of Service</a></li>
           <li><a href="/Privacy-policy-pages/privacypolicy">Privacy Policy</a></li>
         </ul>
+
+      </div>
+
+      <!-- Locations -->
+      <div class="col-lg-3 col-md-12 mb-4 mb-lg-0">
+
+        <h2 class="footer-heading">Locations</h2>
+
+        <ul class="footer-loc-list footer-links">${LOCATIONS_HTML}</ul>
 
       </div>
 
@@ -869,6 +1036,36 @@ site-footer .copyright {
     }
 
     bind() {
+
+      // Location dropdowns: one open at a time; close on outside click / Esc.
+      var dds = this.querySelectorAll(".footer-loc-dd");
+
+      function closeAll(except) {
+        dds.forEach(function (dd) {
+          if (dd === except) return;
+          dd.querySelector("button").setAttribute("aria-expanded", "false");
+          dd.querySelector(".footer-loc-menu").hidden = true;
+        });
+      }
+
+      dds.forEach(function (dd) {
+        var btn = dd.querySelector("button");
+        var menu = dd.querySelector(".footer-loc-menu");
+        btn.addEventListener("click", function () {
+          var open = btn.getAttribute("aria-expanded") === "true";
+          closeAll(dd);
+          btn.setAttribute("aria-expanded", String(!open));
+          menu.hidden = open;
+        });
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest || !e.target.closest(".footer-loc-dd")) closeAll();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAll();
+      });
 
       // Newsletter email validation.
       var form = this.querySelector(".newsletter-form-footer");
