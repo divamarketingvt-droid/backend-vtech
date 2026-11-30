@@ -251,6 +251,10 @@ site-header .country-flag { font-size: 1.2rem; }
             <li><a href="/countries/uk" class="dropdown-item country-option" data-country="UK" data-flag="🇬🇧"><span class="country-flag">🇬🇧</span> UK</a></li>
             <li><a href="/countries/singapore" class="dropdown-item country-option" data-country="Singapore" data-flag="🇸🇬"><span class="country-flag">🇸🇬</span> Singapore</a></li>
             <li><a href="/countries/Ireland" class="dropdown-item country-option" data-country="Ireland" data-flag="🇮🇪"><span class="country-flag">🇮🇪</span> Ireland</a></li>
+            <li><a href="/background-verification-companies-in-canada" class="dropdown-item country-option" data-country="Canada" data-flag="🇨🇦"><span class="country-flag">🇨🇦</span> Canada</a></li>
+            <li><a href="/background-verification-companies-in-malaysia" class="dropdown-item country-option" data-country="Malaysia" data-flag="🇲🇾"><span class="country-flag">🇲🇾</span> Malaysia</a></li>
+            <li><a href="/background-verification-companies-in-nigeria" class="dropdown-item country-option" data-country="Nigeria" data-flag="🇳🇬"><span class="country-flag">🇳🇬</span> Nigeria</a></li>
+            <li><a href="/background-verification-companies-in-south-africa" class="dropdown-item country-option" data-country="South Africa" data-flag="🇿🇦"><span class="country-flag">🇿🇦</span> South Africa</a></li>
           </ul>
         </div>
       </div>
@@ -329,10 +333,19 @@ site-header .country-flag { font-size: 1.2rem; }
           if (top) top.querySelector(".nav-link").classList.add("active");
         }
       });
-      // Show the current country in the selector.
+      // Show the current country in the selector: either the page is the
+      // country's own link, or it's one of that country's location pages.
       var self = this;
+      var BGC = "^/background-check-companies-in-";
+      var LOCATION_PAGES = {
+        USA: new RegExp(BGC + "(usa|chicago|dallas|houston|los-angeles|new-york|philadelphia|phoenix|san-antonio)$"),
+        UAE: new RegExp(BGC + "(uae|abu-dhabi|ajman|dubai|fujairah|ras-al-khaimah|sharjah|umm-al-quwain)$"),
+        Ireland: new RegExp(BGC + "ireland$"),
+        Singapore: /^\/background-screening-companies-in-singapore$/
+      };
       this.querySelectorAll(".country-option").forEach(function (a) {
-        if (norm(new URL(a.href).pathname) === here && here !== "/") {
+        var re = LOCATION_PAGES[a.dataset.country];
+        if ((norm(new URL(a.href).pathname) === here && here !== "/") || (re && re.test(here))) {
           self.querySelector("#current-flag").textContent = a.dataset.flag;
           self.querySelector("#current-country").textContent = a.dataset.country;
         }
