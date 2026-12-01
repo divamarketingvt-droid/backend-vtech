@@ -551,7 +551,7 @@ site-footer .vf-policy a:hover {
         <div class="vf-social">
           <a href="https://www.linkedin.com/company/verifitech/" target="_blank" rel="noopener noreferrer" aria-label="Verifitech on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
           <a href="https://www.facebook.com/VerifiTechInfo/" target="_blank" rel="noopener noreferrer" aria-label="Verifitech on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-          <a href="https://m.youtube.com/@verifitechindia4689" target="_blank" rel="noopener noreferrer" aria-label="Verifitech on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.youtube.com/@verifitech" target="_blank" rel="noopener noreferrer" aria-label="Verifitech on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
           <a href="https://www.instagram.com/verifitech/reels/" target="_blank" rel="noopener noreferrer" aria-label="Verifitech on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
           <a href="https://wa.me/919176663777" target="_blank" rel="noopener noreferrer" class="site-footer-whatsapp" aria-label="Chat with Verifitech on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
         </div>
