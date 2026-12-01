@@ -44,108 +44,186 @@
   var STYLE_ID = "site-footer-styles";
 
   var CSS = String.raw`
-
 site-footer {
   display: block;
   font-family: 'Inter', sans-serif;
 
-  --primary: #1ac2c1;
-  --primary-dark: #16a8a7;
-  --primary-light: #e0f7f7;
-  --dark: #0f172a;
-  --navy: #1e293b;
-  --gray: #64748b;
+  --vf-bg: #f8fafc;
+  --vf-bg-2: #f8fafc;
+  --vf-text: #64748b;
+  --vf-head: #0f172a;
+  --vf-teal: #1ac2c1;
+  --vf-teal-dark: #16a8a7;
+  --vf-lime: #8cc63f;
+  --vf-line: #cbd5e1;
 }
 
-site-footer .input-group-wrapper {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
+/* ---------- shell ---------- */
+site-footer .vf-footer {
+  position: relative;
+  overflow: hidden;
+  color: var(--vf-text);
+  background:
+    radial-gradient(circle at 88% 0%, rgba(26, 194, 193, 0.08), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(140, 198, 63, 0.05), transparent 40%),
+    linear-gradient(180deg, var(--vf-bg-2) 0%, var(--vf-bg) 100%);
+  padding: 72px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-@media (max-width: 991px) {
-  site-footer .input-group-wrapper {
-    flex-direction: column;
-  }
+
+site-footer .vf-cols > [class*="col-"] {
+  margin-bottom: 40px;
 }
 
-site-footer .zf-errorMessage.show {
-  display: flex;
+/* ---------- brand column ---------- */
+site-footer .vf-logo-card {
+  display: inline-block;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 6px 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  margin-bottom: 20px;
 }
 
-site-footer .footer {
-  background: #f8fafc;
-  color: var(--dark);
-  padding: 80px 0 40px;
-}
-
-site-footer .footer-brand {
-  font-size: 2rem;
-  font-weight: 800;
-  margin-bottom: 1.5rem;
+site-footer .vf-logo-card img {
+  width: 150px;
+  height: auto;
   display: block;
-  color: var(--dark);
-  text-decoration: none;
 }
 
-site-footer .footer-brand span {
-  color: var(--primary);
-}
-
-site-footer .footer-desc {
-  color: var(--gray);
-  margin-bottom: 2rem;
+site-footer .vf-about {
+  color: var(--vf-text);
+  margin: 0 0 18px;
   max-width: 300px;
-  line-height: 1.8;
 }
 
-site-footer .footer h5 {
+site-footer .vf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+site-footer .vf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 194, 193, 0.35);
+  background: rgba(26, 194, 193, 0.08);
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+site-footer .vf-badge i {
+  color: var(--vf-teal);
+}
+
+site-footer .vf-social {
+  display: flex;
+  gap: 10px;
+}
+
+site-footer .vf-social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.08);
+  border: 1px solid transparent;
+  color: #0f172a;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+site-footer .vf-social a:hover {
+  background: var(--vf-teal);
+  border-color: var(--vf-teal);
+  transform: translateY(-3px);
+  color: #ffffff;
+}
+
+/* ---------- headings ---------- */
+site-footer .vf-head {
+  color: var(--vf-head);
+  font-size: 18px;
   font-weight: 700;
-  margin-bottom: 1.5rem;
-  color: var(--dark);
-  font-size: 1.1rem;
+  margin: 0 0 24px;
+  padding-bottom: 12px;
+  position: relative;
 }
 
-site-footer .footer-links {
+site-footer .vf-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--vf-teal), var(--vf-lime));
+}
+
+site-footer .vf-head.vf-head-2 {
+  margin-top: 30px;
+}
+
+/* ---------- link lists ---------- */
+site-footer .vf-list {
   list-style: none;
   padding: 0;
+  margin: 0;
 }
 
-site-footer .footer-links li {
-  margin-bottom: 1rem;
+site-footer .vf-list li {
+  margin: 0 0 11px;
 }
 
-site-footer .footer-links a {
-  color: var(--gray);
+site-footer .vf-list a {
+  color: var(--vf-text);
   text-decoration: none;
-  transition: all 0.3s;
+  transition: color 0.2s ease, transform 0.2s ease;
   display: inline-block;
 }
 
-site-footer .footer-links a:hover {
-  color: var(--primary);
-  transform: translateX(5px);
+site-footer .vf-list a:hover {
+  color: var(--vf-teal-dark);
+  transform: translateX(3px);
 }
 
-/* Locations column: countries in two sub-columns; India/USA/UAE open a city menu. */
-site-footer .footer-links.footer-loc-list {
-  display: grid;
-  grid-template-columns: repeat(2, max-content);
-  column-gap: 24px;
-  row-gap: 1rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+/* Solutions: group title + nested list with a teal rail */
+site-footer .vf-group {
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 10px;
 }
 
-site-footer .footer-loc-list li {
-  margin: 0;
+site-footer .vf-group + .vf-sub {
+  margin-bottom: 20px;
 }
 
-site-footer .footer-loc-menu a:hover {
-  transform: none;
+site-footer .vf-sub {
+  border-left: 1px solid rgba(26, 194, 193, 0.35);
+  padding-left: 14px;
 }
 
+site-footer .vf-sub li {
+  margin-bottom: 8px;
+}
+
+site-footer .vf-sub a {
+  font-size: 14px;
+}
+
+/* ---------- locations (dropdowns for India / USA / UAE) ---------- */
 site-footer .footer-loc-dd {
   position: relative;
 }
@@ -153,25 +231,24 @@ site-footer .footer-loc-dd {
 site-footer .footer-loc-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--gray);
+  color: var(--vf-text);
   font: inherit;
-  text-decoration: none;
   cursor: pointer;
-  transition: color 0.3s;
+  transition: color 0.2s ease;
 }
 
 site-footer .footer-loc-btn:hover,
 site-footer .footer-loc-btn[aria-expanded="true"] {
-  color: var(--primary);
+  color: var(--vf-teal);
 }
 
 site-footer .footer-loc-btn i {
   font-size: 11px;
-  transition: transform 0.2s;
+  transition: transform 0.2s ease;
 }
 
 site-footer .footer-loc-btn[aria-expanded="true"] i {
@@ -180,474 +257,204 @@ site-footer .footer-loc-btn[aria-expanded="true"] i {
 
 site-footer .footer-loc-menu {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 8px);
   left: 0;
   z-index: 1000;
   min-width: 190px;
-  max-height: 320px;
+  max-height: 300px;
   overflow-y: auto;
   margin: 0;
   padding: 6px 0;
   list-style: none;
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
   text-align: left;
+}
+
+site-footer .footer-loc-menu li {
+  margin: 0;
 }
 
 site-footer .footer-loc-menu a {
   display: block;
   padding: 8px 16px;
-  color: var(--dark);
+  color: #0f172a;
   font-size: 14px;
   text-decoration: none;
 }
 
 site-footer .footer-loc-menu a:hover {
-  background: var(--primary-light);
-  color: var(--primary-dark);
+  background: #e0f7f7;
+  color: var(--vf-teal-dark);
+  transform: none;
 }
 
-@media (max-width: 991px) {
-  site-footer .footer-links.footer-loc-list {
-    justify-content: center;
-    text-align: left;
-  }
-}
-
-@media (max-width: 767px) {
-  site-footer .footer-loc-menu {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-}
-
-site-footer .footer-bottom {
-  margin-top: 60px;
-  padding-top: 30px;
-  border-top: 1px solid #cbd5e1;
-  text-align: center;
-  color: var(--gray);
-  font-size: 0.9rem;
-}
-
-site-footer .social-icons {
-  display: flex;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-site-footer .social-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(15, 23, 42, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--dark);
-  transition: all 0.3s;
-  text-decoration: none;
-}
-
-site-footer .social-icon:hover {
-  background: var(--primary);
-  transform: translateY(-3px);
-  color: white;
-}
-
-site-footer .newsletter-footer-section {
-  background: linear-gradient(
-    135deg,
-    rgba(26, 194, 193, 0.1) 0%,
-    rgba(26, 194, 193, 0.05) 100%
-  );
-  border-radius: 20px;
-  padding: 40px;
-  margin-bottom: 50px;
-  border: 1px solid rgba(26, 194, 193, 0.2);
-  position: relative;
-  overflow: hidden;
-}
-
-site-footer .newsletter-footer-section::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -10%;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(
-    circle,
-    rgba(26, 194, 193, 0.15) 0%,
-    transparent 70%
-  );
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-site-footer .newsletter-icon-footer {
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(
-    135deg,
-    var(--primary) 0%,
-    var(--primary-dark) 100%
-  );
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 1.8rem;
-  flex-shrink: 0;
-  box-shadow: 0 8px 20px rgba(26, 194, 193, 0.3);
-}
-
-site-footer .newsletter-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--dark);
-  margin-bottom: 0.25rem;
-}
-
-site-footer .newsletter-subtitle {
-  color: var(--gray);
-  font-size: 0.95rem;
-  margin: 0;
-  line-height: 1.5;
-}
-
-site-footer .newsletter-form-footer {
-  width: 100%;
-  position: relative;
-  z-index: 2;
-}
-
-site-footer .zf-tempContDiv {
-  flex: 1;
-  position: relative;
-  margin: 0;
+/* ---------- contact + newsletter ---------- */
+site-footer .vf-contact {
+  list-style: none;
   padding: 0;
+  margin: 0 0 6px;
 }
 
-site-footer .newsletter-input {
+site-footer .vf-contact li {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+site-footer .vf-contact i {
+  color: var(--vf-teal);
+  font-size: 15px;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+site-footer .vf-contact a {
+  color: var(--vf-text);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+site-footer .vf-contact a:hover {
+  color: var(--vf-teal);
+}
+
+site-footer .vf-news-field {
+  position: relative;
+}
+
+site-footer .vf-news-input {
   width: 100%;
-  padding: 14px 20px;
-  border: 2px solid #e2e8f0;
-  border-radius: 12px;
-  font-size: 1rem;
-  color: var(--dark);
-  background: white;
-  transition: all 0.3s ease;
-  min-width: 0;
-  font-family: 'Inter', sans-serif;
-  margin: 0;
-}
-
-site-footer .newsletter-input:focus {
+  height: 46px;
+  padding: 0 54px 0 18px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 14px;
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(26, 194, 193, 0.1);
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-site-footer .newsletter-input::placeholder {
+site-footer .vf-news-input::placeholder {
   color: #94a3b8;
 }
 
-site-footer .zf-errorMessage {
-  color: #ef4444;
-  font-size: 0.85rem;
-  margin-top: 6px;
-  margin-bottom: 0;
-  display: none;
+site-footer .vf-news-input:focus {
+  border-color: var(--vf-teal);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(26, 194, 193, 0.1);
+}
+
+site-footer .vf-news-input.is-error {
+  border-color: #ef4444;
+}
+
+site-footer .vf-news-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(135deg, var(--vf-teal), var(--vf-teal-dark));
+  color: #ffffff;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-weight: 500;
-}
-
-site-footer .zf-errorMessage::before {
-  content: '\\F332';
-  font-family: 'bootstrap-icons';
-  font-size: 0.8rem;
-}
-
-site-footer .newsletter-btn {
-  background: linear-gradient(
-    135deg,
-    var(--primary) 0%,
-    var(--primary-dark) 100%
-  );
-  color: white;
-  border: none;
-  padding: 14px 28px;
-  border-radius: 12px;
-  font-weight: 600;
-  font-size: 1rem;
+  justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  box-shadow: 0 4px 15px rgba(26, 194, 193, 0.3);
-  font-family: 'Inter', sans-serif;
-  height: fit-content;
+  transition: transform 0.2s ease;
 }
 
-site-footer .newsletter-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(26, 194, 193, 0.4);
+site-footer .vf-news-btn:hover {
+  transform: translateX(2px);
 }
 
-site-footer .newsletter-btn i {
-  transition: transform 0.3s ease;
-}
-
-site-footer .newsletter-btn:hover i {
-  transform: translateX(4px);
-}
-
-site-footer .newsletter-btn:disabled {
-  opacity: 0.7;
+site-footer .vf-news-btn:disabled {
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
-site-footer .newsletter-disclaimer {
-  color: var(--gray);
-  font-size: 0.85rem;
-  margin: 8px 0 0 0;
+site-footer .vf-news-error {
+  display: none;
+  color: #ef4444;
+  font-size: 12.5px;
+  margin: 6px 0 0 6px;
+}
+
+site-footer .vf-news-error.show {
+  display: block;
+}
+
+site-footer .vf-news-note {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 8px 0 0 6px;
+}
+
+/* ---------- bottom bar ---------- */
+site-footer .vf-bottom {
+  border-top: 1px solid var(--vf-line);
+  padding: 22px 0 26px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-}
-
-site-footer .newsletter-disclaimer i {
-  color: var(--primary);
-}
-
-site-footer .zf-error {
-  border-color: #ef4444 !important;
-  background-color: #fef2f2 !important;
-}
-
-site-footer .zf-success {
-  border-color: #10b981 !important;
-  background-color: #f0fdf4 !important;
-}
-
-site-footer .footer-main-content {
-  margin-top: 20px;
-}
-
-site-footer .footer-logo {
-  width: 180px;
-  height: auto;
-  margin-bottom: 20px;
-}
-
-site-footer .footer-description {
+  justify-content: space-between;
+  gap: 10px 24px;
   font-size: 14px;
-  line-height: 1.6;
-  max-width: 280px;
-  color: var(--gray);
 }
 
-site-footer .footer-heading {
-  color: #1a1a1a;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-site-footer .social-links {
-  display: flex;
-  justify-content: flex-end;
-  gap: 15px;
-}
-
-site-footer .copyright {
-  font-size: 14px;
+site-footer .vf-copy {
   margin: 0;
-  color: var(--gray);
+  color: var(--vf-text);
 }
 
+site-footer .vf-policy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+site-footer .vf-policy a {
+  color: var(--vf-teal-dark);
+  text-decoration: none;
+}
+
+site-footer .vf-policy a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- responsive ---------- */
 @media (max-width: 991px) {
-  site-footer .newsletter-footer-section {
-    padding: 30px 20px;
-    text-align: center;
-    margin-bottom: 40px;
+  site-footer .vf-footer {
+    padding-top: 56px;
   }
 
-  site-footer .newsletter-footer-section .d-flex.align-items-center.gap-3 {
+  site-footer .vf-about {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 575px) {
+  site-footer .vf-cols > [class*="col-"] {
+    margin-bottom: 32px;
+  }
+
+  site-footer .vf-bottom {
     flex-direction: column;
     text-align: center;
-    gap: 1rem !important;
   }
 
-  site-footer .newsletter-icon-footer {
-    margin: 0 auto;
-    width: 50px;
-    height: 50px;
-    font-size: 1.5rem;
-  }
-
-  site-footer .newsletter-title {
-    font-size: 1.25rem;
-  }
-
-  site-footer .newsletter-subtitle {
-    font-size: 0.9rem;
-    max-width: 100%;
-  }
-
-  site-footer .zf-tempContDiv {
-    width: 100%;
-  }
-
-  site-footer .newsletter-input {
-    width: 100%;
-    padding: 12px 16px;
-    font-size: 16px;
-  }
-
-  site-footer .newsletter-btn {
-    width: 100%;
+  site-footer .vf-policy {
     justify-content: center;
-    padding: 12px 24px;
-  }
-
-  site-footer .footer .col-lg-2 {
-    flex: 0 0 33.333%;
-    max-width: 33.333%;
-  }
-
-  site-footer .footer .col-lg-3 {
-    flex: 0 0 100%;
-    max-width: 100%;
-    text-align: center;
-  }
-
-  site-footer .footer-logo {
-    margin: 0 auto 20px;
-    display: block;
-  }
-
-  site-footer .footer-description {
-    max-width: 100%;
-    margin: 0 auto 2rem;
-  }
-
-  site-footer .social-links {
-    justify-content: center;
-    margin-top: 20px;
-  }
-
-  site-footer .copyright {
-    text-align: center;
-  }
-}
-
-@media (max-width: 767px) {
-  site-footer .newsletter-footer-section {
-    padding: 24px 16px;
-    margin-bottom: 30px;
-    border-radius: 16px;
-  }
-
-  site-footer .newsletter-footer-section::before {
-    width: 200px;
-    height: 200px;
-    top: -30%;
-    right: -20%;
-  }
-
-  site-footer .newsletter-icon-footer {
-    width: 48px;
-    height: 48px;
-    font-size: 1.25rem;
-    border-radius: 12px;
-  }
-
-  site-footer .newsletter-title {
-    font-size: 1.15rem;
-    margin-bottom: 0.5rem;
-  }
-
-  site-footer .newsletter-subtitle {
-    font-size: 0.85rem;
-    line-height: 1.4;
-  }
-
-  site-footer .newsletter-disclaimer {
-    justify-content: center;
-    font-size: 0.8rem;
-  }
-
-  site-footer .footer .col-lg-2,
-  site-footer .footer .col-lg-3,
-  site-footer .footer .col-md-6 {
-    flex: 0 0 100%;
-    max-width: 100%;
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-
-  site-footer .footer-links {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  site-footer .footer-heading {
-    margin-bottom: 1rem;
-  }
-}
-
-@media (max-width: 375px) {
-  site-footer .newsletter-footer-section {
-    padding: 20px 12px;
-  }
-
-  site-footer .newsletter-title {
-    font-size: 1.1rem;
-  }
-
-  site-footer .newsletter-input {
-    padding: 10px 14px;
-    font-size: 16px;
-  }
-
-  site-footer .newsletter-btn {
-    padding: 10px 20px;
-    font-size: 0.95rem;
-  }
-}
-
-@media (max-width: 767px) {
-  site-footer .footer-main-content {
-    margin-top: 10px;
-  }
-
-  site-footer .social-links {
-    justify-content: center;
-    margin-top: 1rem;
-  }
-
-  site-footer .copyright {
-    text-align: center;
-    margin-bottom: 1rem;
-  }
-}
-
-@media (min-width: 992px) {
-  site-footer .newsletter-footer-section .d-flex.align-items-center.gap-3 {
-    justify-content: flex-start;
-  }
-
-  site-footer .newsletter-icon-footer {
-    flex-shrink: 0;
   }
 }
 
@@ -718,254 +525,133 @@ site-footer .copyright {
   }).join("");
 
   var HTML = `
-<footer class="footer">
+<footer class="vf-footer">
   <div class="container">
 
-    <!-- Newsletter (Zoho form) -->
-    <div class="newsletter-footer-section">
-      <div class="row align-items-center">
+    <div class="row vf-cols">
 
-        <div class="col-lg-6 mb-4 mb-lg-0">
-          <div class="d-flex align-items-center gap-3 newsletter-header-content">
-
-            <div class="newsletter-icon-footer">
-              <i class="bi bi-envelope-open"></i>
-            </div>
-
-            <div class="newsletter-text-content">
-              <h2 class="newsletter-title">Stay Updated</h2>
-              <p class="newsletter-subtitle">
-                Get the latest insights on background verification,
-                compliance updates, and industry trends.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="col-lg-6">
-
-          <form
-            action="https://forms.zohopublic.in/verifitech/form/EmailForm/formperma/SKIJ3QipRaWUwFKnGbpchcOlGRfoBCpr-GTyQfdQAUQ/htmlRecords/submit"
-            name="form"
-            method="POST"
-            accept-charset="UTF-8"
-            enctype="multipart/form-data"
-            id="form"
-            class="newsletter-form-footer"
-            novalidate>
-
-            <input type="hidden" name="zf_referrer_name" value="">
-            <input type="hidden" name="zf_redirect_url" value="">
-            <input type="hidden" name="zc_gad" value="">
-
-            <div class="input-group-wrapper">
-
-              <div class="zf-tempContDiv">
-
-                <input
-                  type="text"
-                  name="Email"
-                  checktype="c5"
-                  value=""
-                  maxlength="255"
-                  fieldType="9"
-                  placeholder="Enter your work email"
-                  class="newsletter-input"
-                  id="Email"
-                  aria-label="Work email"
-                />
-
-                <p id="Email_error" class="zf-errorMessage">
-                  Please enter a valid email address
-                </p>
-
-              </div>
-
-              <button type="submit" class="newsletter-btn zf-submitColor">
-                Subscribe <i class="bi bi-arrow-right"></i>
-              </button>
-
-            </div>
-
-            <p class="newsletter-disclaimer">
-              <i class="bi bi-shield-check"></i>
-              We respect your privacy. No spam, ever.
-            </p>
-
-          </form>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Footer main content -->
-    <div class="row footer-main-content">
-
-      <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-
-        <div class="footer-brand">
-
+      <!-- Brand -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <a href="/" class="vf-logo-card" aria-label="Verifitech home">
           <img
             src="https://wp.verifitech.com/wp-content/uploads/2022/05/verifitech-logo.svg"
             alt="Verifitech - Background Verification &amp; Employee Screening Services"
-            title="Verifitech - Enterprise Background Verification Solutions"
-            class="footer-logo"
             loading="lazy"
           />
-
-        </div>
-
-        <p class="footer-description">
-          Verifitech provides global background verification services
-          for enterprises, covering identity, employment, education,
-          address and criminal record checks through API, bulk upload
-          and field verification.
+        </a>
+        <p class="vf-about">
+          Global background verification for enterprises: identity,
+          employment, education, address and criminal record checks through
+          API, bulk upload and field verification.
         </p>
-
-      </div>
-
-      <!-- Solutions -->
-      <div class="col-lg col-md-6 mb-4 mb-lg-0">
-
-        <div class="footer-column">
-
-          <h2 class="footer-heading">Solutions</h2>
-
-          <ul class="footer-links">
-            <li><a href="/checks/employment-verification">Employment Check</a></li>
-            <li><a href="/checks/education-verification">Education Verification</a></li>
-            <li><a href="/checks/reference-check">Reference Checks</a></li>
-            <li><a href="/checks/gap-verification">Gap Analysis</a></li>
-          </ul>
-
+        <div class="vf-badges">
+          <span class="vf-badge"><i class="bi bi-shield-check" aria-hidden="true"></i> ISO 27001:2022</span>
+          <span class="vf-badge"><i class="bi bi-award" aria-hidden="true"></i> ISO 9001:2015</span>
         </div>
-
+        <div class="vf-social">
+          <a href="https://www.linkedin.com/company/verifitech/" target="_blank" rel="noopener noreferrer" aria-label="Verifitech on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+          <a href="https://www.facebook.com/VerifiTechInfo/" target="_blank" rel="noopener noreferrer" aria-label="Verifitech on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+          <a href="https://m.youtube.com/@verifitechindia4689" target="_blank" rel="noopener noreferrer" aria-label="Verifitech on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/verifitech/reels/" target="_blank" rel="noopener noreferrer" aria-label="Verifitech on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+          <a href="https://wa.me/919176663777" target="_blank" rel="noopener noreferrer" class="site-footer-whatsapp" aria-label="Chat with Verifitech on WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+        </div>
       </div>
 
-      <!-- Company -->
-      <div class="col-lg col-md-6 mb-4 mb-lg-0">
+      <!-- Solutions (same as the header menu) -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <h2 class="vf-head">Solutions</h2>
+        <h3 class="vf-group">Verification Services</h3>
+        <ul class="vf-list vf-sub">
+          <li><a href="/checks/id-verification">ID Verification</a></li>
+          <li><a href="/checks/address-verification">Address Verification</a></li>
+          <li><a href="/checks/employment-verification">Employment Verification</a></li>
+          <li><a href="/checks/education-verification">Education Verification</a></li>
+          <li><a href="/checks/court-record-verification">Court Record Verification</a></li>
+          <li><a href="/checks/reference-check">Reference Check</a></li>
+          <li><a href="/checks/din-verification">DIN Verification</a></li>
+          <li><a href="/checks/directorship-check">Directorship</a></li>
+        </ul>
+        <h3 class="vf-group">Specialized Checks</h3>
+        <ul class="vf-list vf-sub">
+          <li><a href="/checks/global-database-verification">Global Database Verification</a></li>
+          <li><a href="/checks/credit-check">Credit Check</a></li>
+          <li><a href="/checks/gap-verification">Gap Check</a></li>
+          <li><a href="/checks/social-media-verification">Social Media Verification</a></li>
+          <li><a href="/checks/police-verification">Police Verification</a></li>
+          <li><a href="/checks/drug-test">Drug Test Screening</a></li>
+          <li><a href="/checks/vendor-due-diligence">Vendor Due Diligence</a></li>
+          <li><a href="/checks/passport-verification">Passport Verification</a></li>
+        </ul>
+      </div>
 
-        <h2 class="footer-heading">Company</h2>
-
-        <ul class="footer-links">
+      <!-- Resources + Company -->
+      <div class="col-6 col-md-4 col-lg-2">
+        <h2 class="vf-head">Resources</h2>
+        <ul class="vf-list">
+          <li><a href="/resources/blog">Blogs</a></li>
+          <li><a href="/resources/whitepapers">Whitepapers</a></li>
+          <li><a href="/resources/casestudy">Case Study</a></li>
+          <li><a href="/resources/webinar">Webinar</a></li>
+          <li><a href="/products/api">API</a></li>
+        </ul>
+        <h2 class="vf-head vf-head-2">Company</h2>
+        <ul class="vf-list">
           <li><a href="/company/aboutus">About Us</a></li>
           <li><a href="/company/partnership">Partnership</a></li>
           <li><a href="/company/careers">Careers</a></li>
           <li><a href="/contact/contact">Contact</a></li>
         </ul>
-
-      </div>
-
-      <!-- Resources -->
-      <div class="col-lg col-md-6 mb-4 mb-lg-0">
-
-        <h2 class="footer-heading">Resources</h2>
-
-        <ul class="footer-links">
-          <li><a href="/resources/blog">Blog</a></li>
-          <li><a href="/resources/casestudy">Case Studies</a></li>
-        </ul>
-
-      </div>
-
-      <!-- Policies -->
-      <div class="col-lg col-md-6 mb-4 mb-lg-0">
-
-        <h2 class="footer-heading">Our policy</h2>
-
-        <ul class="footer-links">
-          <li><a href="/Privacy-policy-pages/disclaimer">Disclaimer</a></li>
-          <li><a href="/Privacy-policy-pages/terms%20-and%20-conditions">Terms of Service</a></li>
-          <li><a href="/Privacy-policy-pages/privacypolicy">Privacy Policy</a></li>
-        </ul>
-
       </div>
 
       <!-- Locations -->
-      <div class="col-lg-3 col-md-12 mb-4 mb-lg-0">
+      <div class="col-6 col-md-4 col-lg-2">
+        <h2 class="vf-head">Locations</h2>
+        <ul class="vf-list">${LOCATIONS_HTML}</ul>
+      </div>
 
-        <h2 class="footer-heading">Locations</h2>
+      <!-- Contact + Newsletter -->
+      <div class="col-12 col-md-4 col-lg-2">
+        <h2 class="vf-head">Contact Info</h2>
+        <ul class="vf-contact">
+          <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Module No.17, SDF-III, MEPZ SEZ, Tambaram, Chennai – 600045</span></li>
+          <li><i class="bi bi-telephone-fill" aria-hidden="true"></i><a href="tel:+919176663777">+91 91766 63777</a></li>
+          <li><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:connect@verifitech.com">connect@verifitech.com</a></li>
+        </ul>
 
-        <ul class="footer-loc-list footer-links">${LOCATIONS_HTML}</ul>
-
+        <h2 class="vf-head vf-head-2">Newsletter</h2>
+        <form
+          action="https://forms.zohopublic.in/verifitech/form/EmailForm/formperma/SKIJ3QipRaWUwFKnGbpchcOlGRfoBCpr-GTyQfdQAUQ/htmlRecords/submit"
+          name="form"
+          method="POST"
+          accept-charset="UTF-8"
+          enctype="multipart/form-data"
+          class="vf-news-form"
+          novalidate>
+          <input type="hidden" name="zf_referrer_name" value="">
+          <input type="hidden" name="zf_redirect_url" value="">
+          <input type="hidden" name="zc_gad" value="">
+          <div class="vf-news-field">
+            <input type="text" name="Email" checktype="c5" maxlength="255" fieldType="9"
+              class="vf-news-input" placeholder="Your work email" aria-label="Work email" />
+            <button type="submit" class="vf-news-btn" aria-label="Subscribe">
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="vf-news-error" role="alert">Please enter a valid email address</p>
+          <p class="vf-news-note">No spam. Unsubscribe anytime.</p>
+        </form>
       </div>
 
     </div>
 
-    <!-- Footer bottom -->
-    <div class="footer-bottom">
-
-      <div class="row align-items-center">
-
-        <div class="col-md-6">
-
-          <p class="copyright">
-            © ${YEAR} Verifitech India Info Private Limited. All rights reserved.
-          </p>
-
-        </div>
-
-        <div class="col-md-6">
-
-          <div class="social-links">
-
-            <a
-              href="https://www.linkedin.com/company/verifitech/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-icon"
-              aria-label="Visit Verifitech on LinkedIn"
-              title="Verifitech on LinkedIn">
-              <i class="bi bi-linkedin" aria-hidden="true"></i>
-            </a>
-
-            <a
-              href="https://www.facebook.com/VerifiTechInfo/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-icon"
-              aria-label="Visit Verifitech on Facebook"
-              title="Verifitech on Facebook">
-              <i class="bi bi-facebook" aria-hidden="true"></i>
-            </a>
-
-            <a
-              href="https://m.youtube.com/@verifitechindia4689"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-icon"
-              aria-label="Visit Verifitech on YouTube"
-              title="Verifitech on YouTube">
-              <i class="bi bi-youtube" aria-hidden="true"></i>
-            </a>
-
-            <a
-              href="https://www.instagram.com/verifitech/reels/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-icon"
-              aria-label="Visit Verifitech on Instagram"
-              title="Verifitech on Instagram">
-              <i class="bi bi-instagram" aria-hidden="true"></i>
-            </a>
-
-            <a
-              href="https://wa.me/919176663777"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-icon site-footer-whatsapp"
-              aria-label="Chat with Verifitech on WhatsApp"
-              title="Chat with Verifitech on WhatsApp">
-              <i class="bi bi-whatsapp" aria-hidden="true"></i>
-            </a>
-
-          </div>
-
-        </div>
-
-      </div>
-
+    <!-- Bottom bar -->
+    <div class="vf-bottom">
+      <p class="vf-copy">© ${YEAR} Verifitech India Info Private Limited. All rights reserved.</p>
+      <ul class="vf-policy">
+        <li><a href="/Privacy-policy-pages/privacypolicy">Privacy Policy</a></li>
+        <li><a href="/Privacy-policy-pages/terms%20-and%20-conditions">Terms of Service</a></li>
+        <li><a href="/Privacy-policy-pages/disclaimer">Disclaimer</a></li>
+      </ul>
     </div>
 
   </div>
@@ -1068,15 +754,15 @@ site-footer .copyright {
       });
 
       // Newsletter email validation.
-      var form = this.querySelector(".newsletter-form-footer");
-      var input = form.querySelector(".newsletter-input");
-      var error = form.querySelector(".zf-errorMessage");
+      var form = this.querySelector(".vf-news-form");
+      var input = form.querySelector(".vf-news-input");
+      var error = form.querySelector(".vf-news-error");
 
       form.addEventListener("submit", function (e) {
 
         var ok = isEmail(input.value.trim());
 
-        input.classList.toggle("zf-error", !ok);
+        input.classList.toggle("is-error", !ok);
         error.classList.toggle("show", !ok);
 
         if (!ok) {
@@ -1085,7 +771,6 @@ site-footer .copyright {
           return;
         }
 
-        input.classList.add("zf-success");
 
         form.querySelector("button[type=submit]").disabled = true;
 
@@ -1093,7 +778,7 @@ site-footer .copyright {
 
       input.addEventListener("input", function () {
 
-        input.classList.remove("zf-error");
+        input.classList.remove("is-error");
         error.classList.remove("show");
 
       });
