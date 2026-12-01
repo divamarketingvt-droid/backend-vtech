@@ -649,7 +649,7 @@ site-footer .vf-policy a:hover {
       <p class="vf-copy">© ${YEAR} Verifitech India Info Private Limited. All rights reserved.</p>
       <ul class="vf-policy">
         <li><a href="/Privacy-policy-pages/privacypolicy">Privacy Policy</a></li>
-        <li><a href="/Privacy-policy-pages/terms%20-and%20-conditions">Terms of Service</a></li>
+        <li><a href="/Privacy-policy-pages/terms-and-conditions">Terms of Service</a></li>
         <li><a href="/Privacy-policy-pages/disclaimer">Disclaimer</a></li>
       </ul>
     </div>
