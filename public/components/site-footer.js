@@ -699,6 +699,15 @@ site-footer .vf-policy a:hover {
     });
   }
 
+  // Floating Support Dashboard / Verifitech Assistant / WhatsApp buttons
+  // live in their own component; load it once on every page with the footer.
+  function ensureFloats() {
+    if (customElements.get("site-floats") || document.querySelector('script[src*="site-floats.js"]')) return;
+    var s = document.createElement("script");
+    s.src = SCRIPT ? new URL("site-floats.js", SCRIPT.src).href : SITE_ROOT + "components/site-floats.js";
+    document.head.appendChild(s);
+  }
+
   function isEmail(v) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   }
@@ -713,6 +722,7 @@ site-footer .vf-policy a:hover {
 
       ensureStyles();
       ensureCss();
+      ensureFloats();
 
       this.innerHTML = HTML;
 
