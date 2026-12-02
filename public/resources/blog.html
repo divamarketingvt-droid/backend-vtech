@@ -2389,9 +2389,9 @@
             }
         });
     </script>
-
-// Put this on /resources/blog (e.g. just before </body>).
-// Old links like /resources/blog#post-22107 will redirect to /your-post-slug
+<!-- 
+ Put this on /resources/blog (e.g. just before </body>).
+ Old links like /resources/blog#post-22107 will redirect to /your-post-slug
 (function () {
   var m = location.hash.match(/^#post-(\d+)$/);
   if (!m) return;
@@ -2399,7 +2399,7 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (p) { if (p && p.slug) location.replace('/' + p.slug); })
     .catch(function () {});
-})();
+})(); -->
  
 </body>
 </html>
