@@ -72,6 +72,21 @@ h1{font-size:clamp(16px,3.4vw,22px);margin:10px 0 6px}
 .perks{margin-top:10px;gap:8px}.perks b{font-size:11px;padding:4px 10px}
 .hero:after{width:180px;height:180px;right:-60px;bottom:-80px}
 .brandbar .l1{height:66px;width:auto}.brandbar .l2{height:46px;width:auto}.brandbar{padding:10px 20px}
+.day.sel,.day.sel:hover{background:var(--sel)!important;color:var(--selink)!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}
+.chip.sel{background:var(--sel);color:var(--selink);border-color:var(--sel);font-weight:600}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.times .slot{padding:9px 2px;font-size:12.5px}
+@media(max-width:380px){.times{grid-template-columns:repeat(3,1fr)}}
+.slot.sel{background:var(--sel)!important;color:var(--selink)!important}
+.dd{position:relative}
+.ddbtn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer}
+.ddlist{position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:220px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ddlist[hidden]{display:none}
+.opt{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+.opt:hover{background:var(--line)}
+.opt.sel{background:var(--sel);color:var(--selink);font-weight:600}
 </style>
 </head>
 <body>
@@ -92,10 +107,10 @@ h1{font-size:clamp(16px,3.4vw,22px);margin:10px 0 6px}
     </div>
     <div class="card">
       <h2>Time &amp; details</h2>
-      <label for="tz">Your timezone</label>
-      <select id="tz"></select>
-      <label>Available slots (your local time)</label>
-      <div class="slots" id="slots"></div>
+      <label>Your timezone (tap to choose)</label>
+      <div class="chips" id="tz"></div>
+      <label>Choose your preferred time</label>
+      <div class="dd"><button type="button" class="ddbtn" id="ddbtn"><span id="ddlbl">Select a time</span><span>▾</span></button><div class="ddlist" id="time" hidden></div></div>
       <label for="name">Your name</label>
       <input id="name" placeholder="Jane Smith">
       <label for="email">Your email</label>
@@ -109,23 +124,23 @@ h1{font-size:clamp(16px,3.4vw,22px);margin:10px 0 6px}
 </div>
 <script>
 // ---- EDIT THESE ----
-var EMAIL = "gracy.s@verifitech.com";   // where booking requests are delivered
+var EMAIL = "gracy.s@verifitech.com";   // shown only if sending fails
 var HOST = "Gracy";
-// Slots in India time (IST). 19:30 / 21:00 / 22:30 IST = 9:00 / 10:30 / 12:00 US Eastern (winter)
-var SLOTS = ["19:30","21:00","22:30"];
 var BLOCKED = ["2026-12-24","2026-12-25","2026-12-31","2027-01-01","2027-01-18","2027-01-26","2027-02-15"];
 // --------------------
 var today = new Date(), view = new Date(today.getFullYear(), today.getMonth(), 1);
 var selDate = null, selSlot = null;
 var $ = function(id){return document.getElementById(id)};
-var ZONES = ["America/New_York","America/Chicago","America/Denver","America/Los_Angeles","Asia/Kolkata","Europe/London","Asia/Dubai","Asia/Singapore"];
-var local = Intl.DateTimeFormat().resolvedOptions().timeZone;
-if (ZONES.indexOf(local) < 0) ZONES.unshift(local);
-$("tz").innerHTML = ZONES.map(function(z){return '<option value="'+z+'"'+(z===local?' selected':'')+'>'+z.replace(/_/g,' ')+'</option>'}).join("");
+var ZONES = [["America/New_York","Eastern (ET)"],["America/Chicago","Central (CT)"],["America/Denver","Mountain (MT)"],["America/Los_Angeles","Pacific (PT)"],["Europe/London","UK"],["Asia/Kolkata","India"]];
+var local = Intl.DateTimeFormat().resolvedOptions().timeZone, curTz = "America/New_York";
+var known = ZONES.some(function(z){return z[0]===local});
+if (known) curTz = local; else if (local) ZONES.unshift([local,"My device: "+local.replace(/_/g," ")]);
+function drawTz(){$("tz").innerHTML = ZONES.map(function(z){return '<button type="button" class="chip'+(z[0]===curTz?' sel':'')+'" data-z="'+z[0]+'">'+z[1]+'</button>'}).join("")}
 var MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 function pad(n){return (n<10?"0":"")+n}
 function key(y,m,d){return y+"-"+pad(m+1)+"-"+pad(d)}
-function instant(k,t){var p=k.split("-"),h=t.split(":");return new Date(Date.UTC(+p[0],+p[1]-1,+p[2],+h[0],+h[1])-330*60000)}
+function tzOff(dt,tz){var o={};new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"}).formatToParts(dt).forEach(function(x){o[x.type]=x.value});return Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute,+o.second)-dt.getTime()}
+function zoned(k,t,tz){var p=k.split("-"),h=t.split(":"),g=Date.UTC(+p[0],+p[1]-1,+p[2],+h[0],+h[1]),o=tzOff(new Date(g),tz),r=g-o,o2=tzOff(new Date(r),tz);if(o2!==o)r=g-o2;return new Date(r)}
 function fmt(dt,tz){return dt.toLocaleString("en-GB",{timeZone:tz,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false})}
 function fmt12(dt,tz){return dt.toLocaleTimeString("en-US",{timeZone:tz,hour:"numeric",minute:"2-digit"})}
 function drawCal(){
@@ -145,27 +160,28 @@ function drawCal(){
   $("prev").disabled = view<=min;
   $("next").disabled = view>=new Date(min.getFullYear(),min.getMonth()+2,1);
 }
-function drawSlots(){
-  var tz=$("tz").value;
-  $("slots").innerHTML = SLOTS.map(function(s){
-    var lbl = selDate ? fmt12(instant(selDate,s),tz) : fmt12(instant("2027-01-05",s),tz);
-    return '<button class="slot'+(s===selSlot?' sel':'')+'" data-s="'+s+'">'+lbl+'</button>';
-  }).join("");
-  summary();
+function buildTimes(){
+  var o='',lbl='Select a time';
+  for(var m=8*60;m<=18*60;m+=30){var hh=Math.floor(m/60),mm=m%60,t=pad(hh)+":"+pad(mm),s=(((hh+11)%12)+1)+":"+pad(mm)+(hh<12?" AM":" PM");
+    if(t===selSlot) lbl=s;
+    o+='<button type="button" class="opt'+(t===selSlot?' sel':'')+'" data-t="'+t+'">'+s+'</button>';}
+  $("time").innerHTML=o; $("ddlbl").textContent=lbl; summary();
 }
 function summary(){
   var ok = selDate && selSlot;
   $("go").disabled=!ok;
-  $("summary").textContent = ok ? "Selected: "+fmt(instant(selDate,selSlot),$("tz").value)+" ("+$("tz").value.replace(/_/g," ")+")" : "";
+  $("summary").textContent = ok ? "Selected: "+fmt(zoned(selDate,selSlot,curTz),curTz)+" ("+curTz.replace(/_/g," ")+")" : "";
 }
-$("cal").onclick=function(e){var k=e.target.getAttribute("data-k"); if(k){selDate=k;drawCal();drawSlots();}};
-$("slots").onclick=function(e){var s=e.target.getAttribute("data-s"); if(s){selSlot=s;drawSlots();}};
-$("tz").onchange=drawSlots;
+$("cal").onclick=function(e){var k=e.target.getAttribute("data-k"); if(k){selDate=k;drawCal();summary();}};
+$("time").onclick=function(e){var t=e.target.getAttribute("data-t"); if(t){selSlot=t;buildTimes();$("time").hidden=true;}};
+$("ddbtn").onclick=function(e){e.stopPropagation();$("time").hidden=!$("time").hidden;var s=$("time").querySelector(".sel");if(s&&!$("time").hidden)$("time").scrollTop=s.offsetTop-80;};
+document.addEventListener("click",function(e){if(!e.target.closest(".dd"))$("time").hidden=true;});
+$("tz").onclick=function(e){var z=e.target.getAttribute("data-z"); if(z){curTz=z;drawTz();summary();}};
 $("prev").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()};
 $("next").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()};
 
 $("go").onclick=function(){
-  var tz=$("tz").value, when=instant(selDate,selSlot);
+  var tz=curTz, when=zoned(selDate,selSlot,tz);
   var nm=$("name").value.trim(), em=$("email").value.trim();
   var st=$("status"), btn=$("go");
   if(!nm || !/^\S+@\S+\.\S+$/.test(em)){
@@ -194,7 +210,7 @@ $("go").onclick=function(){
   });
 };
 
-drawCal(); drawSlots();
+drawCal(); drawTz(); buildTimes();
 </script>
 </body>
 </html>
