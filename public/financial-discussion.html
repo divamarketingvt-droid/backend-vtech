@@ -173,18 +173,15 @@ $("go").onclick=function(){
     return;
   }
   btn.disabled=true; btn.textContent="Sending…"; st.textContent="";
-  fetch("https://formsubmit.co/ajax/"+EMAIL,{
+  fetch("/api/submit-meeting-request",{
     method:"POST",
     headers:{"Content-Type":"application/json","Accept":"application/json"},
     body:JSON.stringify({
-      _subject:"Meeting request from "+nm+" – Next Year Financial Discussion",
-      _template:"table",
-      _captcha:"false",
-      Name:nm,
+      name:nm,
       email:em,
-      "Preferred time (their timezone)":fmt(when,tz)+" ("+tz+")",
-      "Preferred time (IST)":fmt(when,"Asia/Kolkata"),
-      "Preferred time (US Eastern)":fmt(when,"America/New_York")
+      timeLocal:fmt(when,tz)+" ("+tz+")",
+      timeIST:fmt(when,"Asia/Kolkata"),
+      timeET:fmt(when,"America/New_York")
     })
   }).then(function(r){return r.json()}).then(function(d){
     if(d.success===true || d.success==="true"){
