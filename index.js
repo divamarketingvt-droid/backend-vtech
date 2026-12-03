@@ -573,6 +573,56 @@ app.post("/api/submit-mint-enquiry", async (req, res) => {
 
 
 /* ==========================================
+   7. YEAR-END FINANCIAL DISCUSSION MEETING REQUEST
+   (public/financial-discussion.html)
+========================================== */
+
+const MEETING_REQUEST_TO = (
+  process.env.MEETING_REQUEST_TO || "gracy.s@verifitech.com"
+).split(",").map(e => e.trim()).filter(Boolean);
+
+app.post("/api/submit-meeting-request", async (req, res) => {
+
+  const { name, email, timeLocal, timeIST, timeET } = req.body || {};
+
+  if (!name || !email || !/^\S+@\S+\.\S+$/.test(email)) {
+    return res.status(400).json({
+      success: false,
+      message: "Name and a valid email are required"
+    });
+  }
+
+  try {
+
+    await transporter.sendMail({
+      from: `"Meeting Request" <${EMAIL_USER}>`,
+      to: MEETING_REQUEST_TO,
+      replyTo: email,
+      subject: `Meeting request from ${name} – Next Year Financial Discussion`,
+      html: `
+        <h2>Next Year Financial Discussion – Meeting Request</h2>
+        <table cellpadding="6" style="border-collapse:collapse">
+          <tr><td><b>Name</b></td><td>${escapeHtml(name)}</td></tr>
+          <tr><td><b>Email</b></td><td>${escapeHtml(email)}</td></tr>
+          <tr><td><b>Preferred time (their timezone)</b></td><td>${escapeHtml(timeLocal)}</td></tr>
+          <tr><td><b>Preferred time (IST)</b></td><td>${escapeHtml(timeIST)}</td></tr>
+          <tr><td><b>Preferred time (US Eastern)</b></td><td>${escapeHtml(timeET)}</td></tr>
+        </table>
+      `
+    });
+
+    res.json({ success: true, message: "Meeting request sent" });
+
+  } catch (err) {
+
+    console.error("❌ MEETING REQUEST ERROR:", err);
+
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+
+/* ==========================================
    BLOG (own posts + admin panel)
    /blog/:slug, /blog/category/:slug, /blog-admin,
    /api/blogs, /api/blog-admin/*  — see blog/routes.js
