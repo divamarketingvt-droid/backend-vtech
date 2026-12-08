@@ -21,7 +21,9 @@ const router = express.Router();
 const ROOT = path.join(__dirname, "..");
 const VIEWS = path.join(ROOT, "view");
 const ADMIN_DIR = path.join(ROOT, "admin");
-const UPLOAD_DIR = path.join(ROOT, "public", "uploads", "blog");
+// Uploaded images live in the persistent blog data folder (see blog/store.js), not in public/
+const UPLOAD_DIR = store.UPLOAD_DIR;
+router.use("/uploads/blog", express.static(UPLOAD_DIR, { maxAge: "30d" }));
 
 /* ---------------- helpers ---------------- */
 
@@ -222,10 +224,14 @@ function robotsFor(post) {
   return `${post.robotsIndex || (post.noindex ? "noindex" : "index")}, ${post.robotsFollow || "follow"}`;
 }
 
+// Compare URLs ignoring http/https, "www." and a trailing slash
+const normUrl = (u) => String(u || "").trim().toLowerCase()
+  .replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
+
 // In the sitemap only if indexable and not canonicalised to another URL
 const isIndexable = (p, siteUrl) =>
   (p.robotsIndex || (p.noindex ? "noindex" : "index")) === "index" &&
-  (!p.canonicalUrl || p.canonicalUrl === `${siteUrl}/blog/${p.slug}`);
+  (!p.canonicalUrl || normUrl(p.canonicalUrl) === normUrl(`${siteUrl}/blog/${p.slug}`));
 
 /* ---------- dynamic sitemap ---------- */
 
@@ -260,9 +266,13 @@ function sitemapEntries({ blogOnly = false } = {}) {
     }));
   }
 
-  if (!blogOnly) add({ loc: `${siteUrl}/resources/blog`, changefreq: "daily", priority: "0.8", source: "blog" });
-
   const posts = published(store.getPosts()).filter((p) => isIndexable(p, siteUrl));
+
+  if (!blogOnly) add({
+    loc: `${siteUrl}/resources/blog`,
+    lastmod: posts[0] ? (posts[0].updatedAt || posts[0].publishedAt).slice(0, 10) : "",
+    changefreq: "daily", priority: "0.8", source: "blog"
+  });
   posts.forEach((p) => add({
     loc: `${siteUrl}/blog/${p.slug}`,
     lastmod: (p.updatedAt || p.publishedAt).slice(0, 10),
