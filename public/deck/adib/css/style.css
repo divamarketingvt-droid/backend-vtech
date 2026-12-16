@@ -40,7 +40,7 @@ h3{font-weight:600;font-size:17px;line-height:1.3;letter-spacing:-.01em}
 
 /* Cover */
 #cover .field{position:absolute;inset:0 0 0 56%;background:var(--wash)}
-#cover .mark{position:absolute;right:-5vw;top:calc(50% + 35px);width:min(52vw,100vh);transform:translateY(-50%)}
+#cover .mark{position:absolute;right:4vw;top:calc(50% + 35px);width:min(36vw,74vh);transform:translateY(-50%)}
 #cover .mark svg{width:100%;overflow:visible}
 #cover .txt{width:min(48%,620px)}#cover h1{font-size:clamp(36px,4.1vw,60px)}
 .client{display:grid;gap:8px;justify-items:start;margin-top:clamp(16px,3.2vh,32px);font-size:15px}.client b{display:block;font-size:16px;font-weight:600;line-height:1.4}
@@ -169,7 +169,7 @@ h3{font-weight:600;font-size:17px;line-height:1.3;letter-spacing:-.01em}
 /* Cover turns to portrait */
 @media(max-width:860px){
  #cover{justify-content:flex-start;padding-bottom:calc(min(52vw,42vh) + 24px)}#cover .in{margin:0}#cover .field{inset:auto 0 0 0;height:min(40vw,32vh)}
- #cover .mark{top:auto;bottom:-6vw;right:-4vw;width:min(60vw,48vh);transform:none}#cover .txt{width:100%;padding-top:12px}
+ #cover .mark{top:auto;bottom:2vh;right:6vw;width:min(52vw,40vh);transform:none}#cover .txt{width:100%;padding-top:12px}
 }
 /* Mobile */
 @media(max-width:600px){
