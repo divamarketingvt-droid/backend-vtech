@@ -1879,7 +1879,135 @@ if (
 currentTheme === "dark"
 ) {
 
+ icon.classList.remove(
+                    "bi-sun-fill"
+                );
 
+
+                icon.classList.add(
+                    "bi-moon-fill"
+                );
+
+
+            } else {
+
+
+                html.setAttribute(
+                    "data-theme",
+                    "dark"
+                );
+
+
+                icon.classList.remove(
+                    "bi-moon-fill"
+                );
+
+
+                icon.classList.add(
+                    "bi-sun-fill"
+                );
+
+            }
+
+        }
+
+
+        /* =========================================
+           UPDATE TIMESTAMP
+        ========================================== */
+
+        function updateTimestamp() {
+
+
+            const now =
+                new Date();
+
+
+            const timeString =
+                now.toLocaleTimeString(
+                    "en-US",
+                    {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        hour12: true
+                    }
+                );
+
+
+            const timestamp =
+                document.getElementById(
+                    "lastUpdated"
+                );
+
+
+            if (timestamp) {
+
+                timestamp.textContent =
+                    "Today at " +
+                    timeString;
+
+            }
+
+        }
+
+
+        /* =========================================
+           INITIALIZE
+        ========================================== */
+
+        createParticles();
+
+        updateTimestamp();
+
+
+        /*
+         * Update every minute
+         */
+
+        setInterval(
+            updateTimestamp,
+            60000
+        );
+
+
+        /* =========================================
+           PREVENT DOUBLE-TAP ZOOM
+        ========================================== */
+
+        let lastTouchEnd = 0;
+
+
+        document.addEventListener(
+            "touchend",
+            function (event) {
+
+
+                const now =
+                    Date.now();
+
+
+                if (
+                    now - lastTouchEnd <= 300
+                ) {
+
+                    event.preventDefault();
+
+                }
+
+
+                lastTouchEnd =
+                    now;
+
+            },
+            false
+        );
+
+
+    </script>
+
+</body>
+
+</html>
 html.removeAttribute(
 "data-theme"
 );
