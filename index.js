@@ -51,6 +51,48 @@ app.use(bodyParser.json({ limit: "10mb" }));
 app.use(bodyParser.urlencoded({ extended: true }));
 
 /* ==========================================
+   301 PERMANENT REDIRECTS (old URL → new URL)
+   The live site is served by this Express app, so .htaccess rewrite
+   rules do NOT run here: add permanent redirects to this list instead.
+   Old paths match case-insensitively, with or without ".html" and a
+   trailing slash. The query string is kept.
+========================================== */
+
+const PERMANENT_REDIRECTS = {
+  "/checks/directorship-check": "/directorship-check"
+};
+
+app.use((req, res, next) => {
+  const oldPath = req.path
+    .toLowerCase()
+    .replace(/\/+$/, "")
+    .replace(/\.html$/, "");
+  const target = PERMANENT_REDIRECTS[oldPath];
+  if (!target) return next();
+  const query = req.originalUrl.slice(req.path.length);
+  res.redirect(301, target + query);
+});
+
+/* ==========================================
+   CLEAN URLs FOR PAGES KEPT IN SUBFOLDERS
+   Public URL → file path inside public/ (without .html).
+   The browser keeps the public URL; the old URL above 301s to it.
+========================================== */
+
+const URL_REWRITES = {
+  "/directorship-check": "/checks/directorship-check"
+};
+
+app.use((req, res, next) => {
+  const cleanPath = req.path.toLowerCase().replace(/\/+$/, "");
+  const filePath = URL_REWRITES[cleanPath];
+  if (filePath) {
+    req.url = filePath + req.originalUrl.slice(req.path.length);
+  }
+  next();
+});
+
+/* ==========================================
    DYNAMIC SITEMAP (site pages + blog posts)
    Must come before express.static so it wins over public/sitemap.xml,
    which is still used as the list of normal site pages.
