@@ -1,8 +1,8 @@
 /*
  * Verifitech — Christmas theme: large soft-teal snowflakes drifting down,
  * a Santa cap on the "G" of the home page heading ("Global ..."),
- * jingle bells hanging below the header logo, and a frosted snow-globe look
- * on the hero "AI" word and the "Book Free Demo" button
+ * jingle bells hanging below the header logo, and a frosted snow-globe
+ * "Book Free Demo" button on the home page
  * --------------------------------
  * Loaded automatically by site-header.js. Snow shows only from
  * 1 December to 26 December (visitor's local date) and switches itself
@@ -173,37 +173,21 @@
     return true;
   }
 
-  // ---- Frosted snow globe on the "AI" word and the "Book Free Demo" button (home page hero) ----
-  // "AI" sits inside a frosted glass bubble with snow slowly falling inside;
-  // the button becomes frosted glass with teal text and gentle falling snow.
+  // ---- Frosted snow-globe "Book Free Demo" button (home page hero) ----
+  // The button becomes frosted glass with teal text and gentle falling snow.
   function decorateHero() {
     if (document.getElementById("vf-hero-xmas-style")) return;
     var hero = document.querySelector(".hero");
     if (!hero) return;
-    var ai = hero.querySelector("h1 .highlight");
     var btn = null;
     hero.querySelectorAll("a.btn").forEach(function (a) {
       if (!btn && /book.*demo/i.test(a.textContent)) btn = a;
     });
-    if (!ai && !btn) return;
+    if (!btn) return;
 
-    var SNOW_BG =
-      "radial-gradient(circle,#fff 1.6px,transparent 2.2px) 3px 4px/14px 13px," +
-      "radial-gradient(circle,#c9eeee 1.2px,transparent 1.8px) 9px 1px/19px 17px";
     var st = document.createElement("style");
     st.id = "vf-hero-xmas-style";
     st.textContent =
-      // "AI" globe
-      ".hero h1 .vf-globe{padding:0 .14em;border-radius:.3em;overflow:hidden;vertical-align:baseline;" +
-      "background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(220,246,246,.55));" +
-      "border:2px solid rgba(255,255,255,.95);box-shadow:inset 0 0 12px rgba(26,194,193,.25),0 8px 20px rgba(26,194,193,.2);}" +
-      ".hero h1 .vf-globe::after{display:none !important;}" +
-      ".vf-globe .vf-gsnow{position:absolute;inset:0;pointer-events:none;background:" + SNOW_BG + ";" +
-      "animation:vfGlobeSnow 9s linear infinite;}" +
-      "@keyframes vfGlobeSnow{from{background-position:3px 4px,9px 1px}to{background-position:3px 108px,9px 137px}}" +
-      ".vf-globe .vf-gloss{position:absolute;left:8%;top:6%;width:40%;height:22%;border-radius:50%;" +
-      "background:rgba(255,255,255,.75);filter:blur(2px);pointer-events:none;animation:vfGloss 4s ease-in-out infinite;}" +
-      "@keyframes vfGloss{0%,100%{opacity:.55}50%{opacity:.95}}" +
       // button globe
       ".hero a.vf-xmas-btn{position:relative;overflow:hidden;" +
       "background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(214,245,245,.88)) !important;color:#0f8f8e !important;" +
@@ -214,18 +198,13 @@
       "background:radial-gradient(circle,#1ac2c1 1.2px,transparent 1.8px) 4px 6px/22px 15px;animation:vfBtnSnow 6s linear infinite;}" +
       "@keyframes vfBtnSnow{from{background-position:4px 6px}to{background-position:4px 66px}}" +
       ".vf-xmas-btn .vf-btext{position:relative;}" +
-      "@media (prefers-reduced-motion: reduce){.vf-globe .vf-gsnow,.vf-globe .vf-gloss,.vf-xmas-btn .vf-bsnow{animation:none;}}";
+      "@media (prefers-reduced-motion: reduce){.vf-xmas-btn .vf-bsnow{animation:none;}}";
     document.head.appendChild(st);
 
     function piece(cls) {
       var el = document.createElement("span");
       el.className = cls; el.setAttribute("aria-hidden", "true");
       return el;
-    }
-    if (ai) {
-      ai.classList.add("vf-globe");
-      ai.appendChild(piece("vf-gsnow"));
-      ai.appendChild(piece("vf-gloss"));
     }
     if (btn) {
       btn.classList.add("vf-xmas-btn");
