@@ -142,7 +142,7 @@ site-header .country-flag { font-size: 1.2rem; }
                 <a href="/checks/court-record-verification" class="dropdown-item"><i class="bi bi-shield-exclamation"></i> Court Record Verification</a>
                 <a href="/checks/reference-check" class="dropdown-item"><i class="bi bi-people"></i> Reference Check</a>
                 <a href="/checks/din-verification" class="dropdown-item"><i class="fa-regular fa-id-card"></i> DIN Verification</a>
-                <a href="/checks/directorship-check" class="dropdown-item"><i class="fa-regular fa-user"></i> Directorship</a>
+                <a href="/directorship-check" class="dropdown-item"><i class="fa-regular fa-user"></i> Directorship</a>
               </div>
               <div class="col-md-6">
                 <div class="dropdown-header">Specialized Checks</div>
@@ -377,4 +377,16 @@ site-header .country-flag { font-size: 1.2rem; }
   }
 
   customElements.define("site-header", SiteHeader);
+
+  // Christmas snowfall: only fetched 1–26 December (or with ?snow=1);
+  // from 27 December it is not loaded at all.
+  (function () {
+    var d = new Date(), n = (d.getMonth() + 1) * 100 + d.getDate();
+    if ((n >= 1201 && n <= 1226) || /[?&]snow=1\b/.test(location.search)) {
+      var s = document.createElement("script");
+      s.src = new URL("components/site-snow.js", SITE_ROOT).href;
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+  })();
 })();
