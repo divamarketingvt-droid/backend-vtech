@@ -5800,8 +5800,9 @@ body::after,
       const businessRadio = document.getElementById('business');
       const candidateRadio = document.getElementById('candidate');
      
-      if(businessRadio.checked) switchForm('business');
-      if(candidateRadio.checked) switchForm('candidate');
+      // These radio buttons may not be on the page; skip them if missing.
+      if(businessRadio?.checked) switchForm('business');
+      if(candidateRadio?.checked) switchForm('candidate');
   });
       // WhatsApp Functionality
       const whatsappConfig = {
