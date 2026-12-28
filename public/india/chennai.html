@@ -7,8 +7,8 @@
     <meta name="description" content="Run Tamil Nadu labour law and DPDPA-compliant background checks across Chennai and Tamil Nadu — Aadhaar verification, EPFO/UAN integration, criminal clearance, education attestation, and visa screening. Trusted by 800+ Indian employers. Get a free Demo." />
     <link rel="canonical" href="https://verifitech.com/india/chennai" />
 
-    <link href="https://cdn.jsdelivr.net/npsychometric/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npsychometric/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
@@ -1263,7 +1263,28 @@
         .migration-stat-card.bottom-left { position: static; margin-bottom: 1rem; }
       }
     </style>
-  </head>
+  <style id="nav-responsive-fix">
+/* Small laptops: the full menu is wider than Bootstrap's container; use full width and tighten it */
+@media (min-width: 992px) { nav.navbar .nav-link { white-space: nowrap; } }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  nav.navbar > .container { max-width: 100%; padding-left: 1rem; padding-right: 1rem; }
+  nav.navbar .navbar-brand { margin-right: .5rem; }
+  nav.navbar .navbar-brand img { width: 125px !important; height: auto !important; max-height: 50px; }
+  nav.navbar .nav-link { margin: 0 .1rem !important; padding-left: .4rem !important; padding-right: .4rem !important; font-size: .84rem; }
+  nav.navbar .btn-login { padding: 6px 14px; margin: 8px 4px 8px 8px; font-size: .85rem; }
+  nav.navbar .btn-sales { padding: .5rem .95rem; margin-left: .35rem; font-size: .85rem; }
+  nav.navbar .country-selector { margin-left: .4rem; padding: .45rem; }
+  nav.navbar #current-country { display: none; }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  nav.navbar > .container { max-width: 100%; padding-left: 1.5rem; padding-right: 1.5rem; }
+  nav.navbar .navbar-brand img { width: 150px !important; height: auto !important; max-height: 60px; }
+  nav.navbar .nav-link { margin: 0 .3rem !important; }
+  nav.navbar .btn-sales { margin-left: .6rem; }
+  nav.navbar .country-selector { margin-left: .6rem; }
+}
+</style>
+</head>
   <body>
 
     <!-- ============================================
@@ -1290,22 +1311,22 @@
                     <h6 class="dropdown-header">Verification Services</h6>
                     <a href="../checks/id-verification" class="dropdown-item"><i class="bi bi-person-badge"></i> ID Verification</a>
                     <a href="../checks/address-verification" class="dropdown-item"><i class="bi bi-geo-alt"></i> Address Verification</a>
-                    <a href="../checks/employment" class="dropdown-item"><i class="bi bi-briefcase"></i> Employment Verification</a>
-                    <a href="../checks/education-check" class="dropdown-item"><i class="bi bi-mortarboard"></i> Education Verification</a>
-                    <a href="../checks/court-verification" class="dropdown-item"><i class="bi bi-shield-exclamation"></i> Court Record Verification</a>
-                    <a href="../checks/reference" class="dropdown-item"><i class="bi bi-people"></i> Reference Check</a>
-                    <a href="../checks/DIN-verification" class="dropdown-item"><i class="fa-regular fa-id-card"></i> DIN Verification</a>
-                    <a href="../checks/Directorship-check" class="dropdown-item"><i class="fa-regular fa-user"></i> Directorship</a>
+                    <a href="/checks/employment-verification" class="dropdown-item"><i class="bi bi-briefcase"></i> Employment Verification</a>
+                    <a href="/checks/education-verification" class="dropdown-item"><i class="bi bi-mortarboard"></i> Education Verification</a>
+                    <a href="/checks/court-record-verification" class="dropdown-item"><i class="bi bi-shield-exclamation"></i> Court Record Verification</a>
+                    <a href="/checks/reference-check" class="dropdown-item"><i class="bi bi-people"></i> Reference Check</a>
+                    <a href="/checks/din-verification" class="dropdown-item"><i class="fa-regular fa-id-card"></i> DIN Verification</a>
+                    <a href="/directorship-check" class="dropdown-item"><i class="fa-regular fa-user"></i> Directorship</a>
                   </div>
                   <div class="col-md-6">
                     <h6 class="dropdown-header">Specialized Checks</h6>
-                    <a href="../checks/global-check" class="dropdown-item"><i class="bi bi-globe"></i> Global Database Verification</a>
+                    <a href="/checks/global-database-verification" class="dropdown-item"><i class="bi bi-globe"></i> Global Database Verification</a>
                     <a href="../checks/credit-check" class="dropdown-item"><i class="bi bi-credit-card"></i> Credit Check</a>
                     <a href="../checks/gap-verification" class="dropdown-item"><i class="bi bi-calendar-x"></i> Gap Check</a>
-                    <a href="../checks/socialmeidaverification" class="dropdown-item"><i class="bi bi-share"></i> Social Media Verification</a>
-                    <a href="../checks/ Police-clearance " class="dropdown-item"><i class="bi bi-shield-check"></i> Police Clearance</a>
+                    <a href="/checks/social-media-verification" class="dropdown-item"><i class="bi bi-share"></i> Social Media Verification</a>
+                    <a href="/checks/police-verification" class="dropdown-item"><i class="bi bi-shield-check"></i> Police Clearance</a>
                     <a href="../checks/drug-test" class="dropdown-item"><i class="bi bi-capsule"></i> Drug Test Screening</a>
-                    <a href="../checks/vendor" class="dropdown-item"><i class="fa-solid fa-magnifying-glass"></i> Vendor Due Diligence</a>
+                    <a href="/checks/vendor-due-diligence" class="dropdown-item"><i class="fa-solid fa-magnifying-glass"></i> Vendor Due Diligence</a>
                     <a href="../checks/passport-verification" class="dropdown-item"><i class="fa-solid fa-passport"></i> Passport Verification</a>
                   </div>
                 </div>
@@ -1316,8 +1337,8 @@
             <li class="nav-item dropdown">
               <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Products <span>▾</span></a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="../industries/products/exitinterview"><i class="bi bi-box-arrow-right"></i> Exit Interviews</a></li>
-                <li><a class="dropdown-item" href="../products/psychometric"><i class="bi bi-graph-up"></i> Psychometric</a></li>
+                <li><a class="dropdown-item" href="/products/exitinterview"><i class="bi bi-box-arrow-right"></i> Exit Interviews</a></li>
+                <li><a class="dropdown-item" href="/psychometric"><i class="bi bi-graph-up"></i> Psychometric</a></li>
               </ul>
             </li>
 
@@ -1329,11 +1350,11 @@
                 <li><a class="dropdown-item" href="../industries/healthcare"><i class="bi bi-heart-pulse"></i> Healthcare and Pharma</a></li>
                 <li><a class="dropdown-item" href="../industries/education"><i class="bi bi-book"></i> Education</a></li>
                 <li><a class="dropdown-item" href="../industries/manufacturing"><i class="bi bi-building-gear"></i> Manufacturing</a></li>
-                <li><a class="dropdown-item" href="../industries/IT-ITES"><i class="bi bi-laptop"></i> IT/ITeS</a></li>
-                <li><a class="dropdown-item" href="../industries/FMCG"><i class="bi bi-box"></i> FMCG</a></li>
-                <li><a class="dropdown-item" href="../industries/Logistics"><i class="bi bi-truck"></i> Logistics</a></li>
-                <li><a class="dropdown-item" href="../industries/Realestate-&-constructation"><i class="bi bi-house"></i> Real Estate & Construction</a></li>
-                <li><a class="dropdown-item" href="../industries/Retail & E-commerce"><i class="bi bi-shop"></i> Retail & E-commerce</a></li>
+                <li><a class="dropdown-item" href="/industries/it-ites"><i class="bi bi-laptop"></i> IT/ITeS</a></li>
+                <li><a class="dropdown-item" href="/industries/fmcg"><i class="bi bi-box"></i> FMCG</a></li>
+                <li><a class="dropdown-item" href="/industries/logistics"><i class="bi bi-truck"></i> Logistics</a></li>
+                <li><a class="dropdown-item" href="/industries/realestate-&-constructation"><i class="bi bi-house"></i> Real Estate & Construction</a></li>
+                <li><a class="dropdown-item" href="/industries/retail-&-e-commerce"><i class="bi bi-shop"></i> Retail & E-commerce</a></li>
                 <li><a class="dropdown-item" href="../industries/travel-industries"><i class="bi bi-airplane"></i> Travel and Hospitality</a></li>
                 <li><a class="dropdown-item" href="../industries/staffing"><i class="bi bi-person-workspace"></i> Staffing and Recruitment</a></li>
                 <li><a class="dropdown-item" href="../industries/telecom"><i class="bi bi-broadcast"></i> Telecom</a></li>
@@ -1384,32 +1405,32 @@
               </div>
               <ul class="dropdown-menu dropdown-menu-end" style="min-width: 180px">
                 <li>
-                  <a href="./countries/usa" class="dropdown-item country-option" data-country="USA" data-flag="🇺🇸">
+                  <a href="/countries/usa" class="dropdown-item country-option" data-country="USA" data-flag="🇺🇸">
                     <span class="country-flag">🇺🇸</span> USA
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item country-option" href="./countries/UAE" data-country="UAE" data-flag="🇦🇪">
+                  <a class="dropdown-item country-option" href="/countries/UAE" data-country="UAE" data-flag="🇦🇪">
                     <span class="country-flag">🇦🇪</span> UAE
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item country-option" href="./countries/aus" data-country="Australia" data-flag="🇦🇺">
+                  <a class="dropdown-item country-option" href="/countries/aus" data-country="Australia" data-flag="🇦🇺">
                     <span class="country-flag">🇦🇺</span> Australia
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item country-option" href="./countries/uk" data-country="UK" data-flag="🇬🇧">
+                  <a class="dropdown-item country-option" href="/countries/uk" data-country="UK" data-flag="🇬🇧">
                     <span class="country-flag">🇬🇧</span> UK
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item country-option" href="./countries/singapore" data-country="Singapore" data-flag="🇸🇬">
+                  <a class="dropdown-item country-option" href="/countries/singapore" data-country="Singapore" data-flag="🇸🇬">
                     <span class="country-flag">🇸🇬</span> Singapore
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item country-option" href="./countries/Ireland" data-country="India" data-flag="🇮🇪">
+                  <a class="dropdown-item country-option" href="/countries/Ireland" data-country="India" data-flag="🇮🇪">
                     <span class="country-flag">🇮🇪</span> Ireland
                   </a>
                 </li>
@@ -1461,7 +1482,7 @@
             <h1>Background Checks <span class="highlight">Built for Chennai</span> Employers</h1>
             <p class="lead">Run DPDPA &amp; Tamil Nadu labour law-compliant background verification across Chennai — Aadhaar KYC, EPFO/UAN validation, criminal record checks from Chennai City Police, education attestation from Anna University, and inter-state migrant worker screening.</p>
             <div class="hero-buttons">
-              <a href="../Demo/demo.html" class="btn-hero-primary"><i class="bi bi-play-circle"></i> Get a Free Demo</a>
+              <a href="/demo/booking" class="btn-hero-primary"><i class="bi bi-play-circle"></i> Get a Free Demo</a>
               <a href="#service" class="btn-hero-secondary"><i class="bi bi-grid-3x3-gap"></i> View All Checks</a>
             </div>
             <div class="hero-trust"></div>
@@ -1743,7 +1764,7 @@
               <div class="service-icon"><i class="bi bi-briefcase-fill"></i></div>
               <h3>Employment Verification</h3>
               <p>Previous employer validation through EPFO/UAN integration, direct HR confirmation, and document cross-check — critical for Chennai's workforce.</p>
-              <a href="../checks/employment" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/employment-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6 reveal">
@@ -1751,7 +1772,7 @@
               <div class="service-icon"><i class="bi bi-mortarboard-fill"></i></div>
               <h3>Education Verification</h3>
               <p>Degree and certificate attestation from Anna University, Madras University, and other Tamil Nadu institutions — including DigiLocker integration.</p>
-              <a href="../checks/education-check" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/education-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6 reveal">
@@ -1759,7 +1780,7 @@
               <div class="service-icon"><i class="bi bi-shield-exclamation"></i></div>
               <h3>Criminal Record Check</h3>
               <p>Comprehensive criminal background verification through Chennai City Police, Tamil Nadu Police, NCRB, and court records.</p>
-              <a href="../checks/court-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/court-record-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6 reveal">
@@ -1767,7 +1788,7 @@
               <div class="service-icon"><i class="bi bi-people-fill"></i></div>
               <h3>Reference Check</h3>
               <p>Professional and personal reference validation through structured telephonic interviews — verifying the candidate's claims about skills, behaviour, and work history.</p>
-              <a href="../checks/reference" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/reference-check" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6 reveal">
@@ -1775,7 +1796,7 @@
               <div class="service-icon"><i class="bi bi-globe2"></i></div>
               <h3>Global Database Check</h3>
               <p>International watchlist, sanctions, and adverse media screening — essential for Chennai's MNCs hiring global talent.</p>
-              <a href="../checks/global-check" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/global-database-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6 reveal">
@@ -1799,7 +1820,7 @@
               <div class="service-icon"><i class="bi bi-share-fill"></i></div>
               <h3>Social Media Screening</h3>
               <p>Public social media profile analysis — identifying potential risks and reputation concerns for Chennai hires.</p>
-              <a href="../checks/socialmeidaverification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/social-media-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6 reveal">
@@ -1807,7 +1828,7 @@
               <div class="service-icon"><i class="bi bi-shield-check"></i></div>
               <h3>Police Clearance Certificate</h3>
               <p>Facilitation of Police Clearance Certificates from Chennai City Police Commissioner's office and other Tamil Nadu jurisdictions.</p>
-              <a href="../checks/ Police-clearance " class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/police-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6 reveal">
@@ -1838,7 +1859,7 @@
               <i class="bi bi-laptop"></i>
               <h3>IT / ITeS</h3>
               <p>OMR, TIDEL, Guindy</p>
-              <a href="../industries/IT-ITES" class="industry-explore-btn">Explore</a>
+              <a href="/industries/it-ites" class="industry-explore-btn">Explore</a>
             </div>
           </div>
           <div class="col-lg-3 col-md-4 col-6 reveal">
@@ -1870,7 +1891,7 @@
               <i class="bi bi-truck"></i>
               <h3>Logistics &amp; Supply Chain</h3>
               <p>GST Road, Ennore Port</p>
-              <a href="../industries/Logistics" class="industry-explore-btn">Explore</a>
+              <a href="/industries/logistics" class="industry-explore-btn">Explore</a>
             </div>
           </div>
           <div class="col-lg-3 col-md-4 col-6 reveal">
@@ -1878,7 +1899,7 @@
               <i class="bi bi-shop"></i>
               <h3>Retail &amp; E-commerce</h3>
               <p>Anna Salai, T. Nagar</p>
-              <a href="../industries/Retail & E-commerce" class="industry-explore-btn">Explore</a>
+              <a href="/industries/retail-&-e-commerce" class="industry-explore-btn">Explore</a>
             </div>
           </div>
           <div class="col-lg-3 col-md-4 col-6 reveal">
@@ -1886,7 +1907,7 @@
               <i class="bi bi-box"></i>
               <h3>FMCG</h3>
               <p>Corporate offices</p>
-              <a href="../industries/FMCG" class="industry-explore-btn">Explore</a>
+              <a href="/industries/fmcg" class="industry-explore-btn">Explore</a>
             </div>
           </div>
         </div>
@@ -1987,7 +2008,7 @@
         <div class="cta-box reveal">
           <h2 class="section-title">Ready to Streamline Your Chennai Background Checks?</h2>
           <p class="section-desc mx-auto text-center mb-4">Get a personalised demo of our DPDPA-compliant verification platform — see how 800+ employers trust Verifitech for their Chennai hiring.</p>
-          <a href="../Demo/demo.html" class="btn-primary-custom"><i class="bi bi-play-circle"></i> Request a Free Demo</a>
+          <a href="/demo/booking" class="btn-primary-custom"><i class="bi bi-play-circle"></i> Request a Free Demo</a>
         </div>
       </div>
     </section>
@@ -2038,20 +2059,20 @@ Informed</h4>
               <ul class="footer-links">
                 <li><a href="../checks/id-verification">ID Verification</a></li>
                 <li><a href="../checks/address-verification">Address Check</a></li>
-                <li><a href="../checks/employment">Employment Check</a></li>
-                <li><a href="../checks/education-check">Education Check</a></li>
-                <li><a href="../checks/court-verification">Court Records</a></li>
-                <li><a href="../checks/global-check">Global Database</a></li>
+                <li><a href="/checks/employment-verification">Employment Check</a></li>
+                <li><a href="/checks/education-verification">Education Check</a></li>
+                <li><a href="/checks/court-record-verification">Court Records</a></li>
+                <li><a href="/checks/global-database-verification">Global Database</a></li>
               </ul>
             </div>
             <div class="col-lg-2 col-md-6">
               <h5 class="footer-heading">Industries</h5>
               <ul class="footer-links">
-                <li><a href="../industries/IT-ITES">IT / ITeS</a></li>
+                <li><a href="/industries/it-ites">IT / ITeS</a></li>
                 <li><a href="../industries/banks">Banking &amp; Finance</a></li>
                 <li><a href="../industries/healthcare">Healthcare</a></li>
                 <li><a href="../industries/manufacturing">Manufacturing</a></li>
-                <li><a href="../industries/Logistics">Logistics</a></li>
+                <li><a href="/industries/logistics">Logistics</a></li>
                 <li><a href="../industries/staffing">Staffing</a></li>
               </ul>
             </div>
@@ -2091,7 +2112,7 @@ Informed</h4>
       </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npsychometric/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
       // Navbar scroll effect
       window.addEventListener('scroll', function() {

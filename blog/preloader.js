@@ -59,16 +59,65 @@ const SNIPPET = `
 </script>
 `;
 
+/* Clean URLs for in-page links: a click on <a href="#register"> scrolls smoothly
+   to the section WITHOUT adding "#register" to the address bar, and a page opened
+   with a section in its address (e.g. /#solutions) still scrolls there, then the
+   "#..." part is removed. Links handled by other scripts (dropdowns, tabs, modals),
+   new-tab clicks and links marked data-keep-hash are left alone. */
+const CLEAN_HASH_SNIPPET = `
+<!-- Clean in-page links (added by the server: blog/preloader.js) -->
+<script data-vt-cleanhash>
+(function(){
+  if(window.__vtCleanHash)return;window.__vtCleanHash=true;
+  function target(id){
+    if(!id)return null;
+    try{id=decodeURIComponent(id);}catch(e){}
+    return document.getElementById(id)||document.getElementsByName(id)[0]||null;
+  }
+  function cleanUrl(){
+    if(history.replaceState)history.replaceState(history.state,'',location.pathname+location.search);
+  }
+  // Runs on window (after page scripts), so clicks they already handled are skipped
+  window.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a||a.hasAttribute('data-keep-hash')||a.hasAttribute('data-bs-toggle')||a.hasAttribute('download'))return;
+    if(a.target&&a.target!=='_self')return;
+    var href=a.getAttribute('href');
+    if(!href||href.indexOf('#')===-1)return;
+    var url;try{url=new URL(a.href,location.href);}catch(err){return;}
+    if(url.origin!==location.origin||url.pathname!==location.pathname||url.search!==location.search)return;
+    var id=url.hash.slice(1);
+    if(!id){e.preventDefault();return;}                       // href="#" placeholder: no "#", no jump
+    if(id==='top'){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});return;}
+    var el=target(id);
+    if(!el)return;
+    e.preventDefault();
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    if(location.hash)cleanUrl();
+  });
+  // Opened with "#section" in the address: let the browser scroll there, then tidy the address
+  function tidy(){ if(location.hash&&target(location.hash.slice(1)))cleanUrl(); }
+  if(document.readyState==='complete')setTimeout(tidy,300);
+  else window.addEventListener('load',function(){setTimeout(tidy,300);});
+})();
+</script>
+`;
+
 const BODY_TAG = /<body(\s[^>]*)?>/i;
 
 // Adds the preloader right after <body>, unless the page opts out or has its own
 function injectPreloader(html) {
-  if (process.env.PRELOADER === "false") return html;
-  if (html.includes('id="vtPreloader"')) return html;
   const m = BODY_TAG.exec(html);
-  if (!m || /data-no-preloader/i.test(m[0])) return html;
+  if (!m) return html;
+  let add = "";
+  if (process.env.PRELOADER !== "false" && !html.includes('id="vtPreloader"') && !/data-no-preloader/i.test(m[0])) {
+    add += SNIPPET;
+  }
+  if (!html.includes("data-vt-cleanhash")) add += CLEAN_HASH_SNIPPET;
+  if (!add) return html;
   const at = m.index + m[0].length;
-  return html.slice(0, at) + SNIPPET + html.slice(at);
+  return html.slice(0, at) + add + html.slice(at);
 }
 
 /* ---------- middleware for the static .html pages in public/ ---------- */
@@ -94,7 +143,6 @@ function preloaderMiddleware(publicDir) {
 
   return function (req, res, next) {
     if (req.method !== "GET" && req.method !== "HEAD") return next();
-    if (process.env.PRELOADER === "false") return next();
     if (req.path.startsWith("/api/") || req.path.startsWith("/blog-admin")) return next();
     // Same rule as express.static: a folder URL without "/" is redirected, so leave those to it
     const file = resolveHtml(req.path);

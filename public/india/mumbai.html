@@ -304,7 +304,28 @@
         .migration-stat-card.top-right, .migration-stat-card.bottom-left { position: static; margin-bottom: 1rem; }
       }
     </style>
-  </head>
+  <style id="nav-responsive-fix">
+/* Small laptops: the full menu is wider than Bootstrap's container; use full width and tighten it */
+@media (min-width: 992px) { nav.navbar .nav-link { white-space: nowrap; } }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  nav.navbar > .container { max-width: 100%; padding-left: 1rem; padding-right: 1rem; }
+  nav.navbar .navbar-brand { margin-right: .5rem; }
+  nav.navbar .navbar-brand img { width: 125px !important; height: auto !important; max-height: 50px; }
+  nav.navbar .nav-link { margin: 0 .1rem !important; padding-left: .4rem !important; padding-right: .4rem !important; font-size: .84rem; }
+  nav.navbar .btn-login { padding: 6px 14px; margin: 8px 4px 8px 8px; font-size: .85rem; }
+  nav.navbar .btn-sales { padding: .5rem .95rem; margin-left: .35rem; font-size: .85rem; }
+  nav.navbar .country-selector { margin-left: .4rem; padding: .45rem; }
+  nav.navbar #current-country { display: none; }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  nav.navbar > .container { max-width: 100%; padding-left: 1.5rem; padding-right: 1.5rem; }
+  nav.navbar .navbar-brand img { width: 150px !important; height: auto !important; max-height: 60px; }
+  nav.navbar .nav-link { margin: 0 .3rem !important; }
+  nav.navbar .btn-sales { margin-left: .6rem; }
+  nav.navbar .country-selector { margin-left: .6rem; }
+}
+</style>
+</head>
   <body>
 
     <!-- NAVIGATION -->
@@ -326,22 +347,22 @@
                     <h6 class="dropdown-header">Verification Services</h6>
                     <a href="../checks/id-verification" class="dropdown-item"><i class="bi bi-person-badge"></i> ID Verification</a>
                     <a href="../checks/address-verification.html" class="dropdown-item"><i class="bi bi-geo-alt"></i> Address Verification</a>
-                    <a href="../checks/employment" class="dropdown-item"><i class="bi bi-briefcase"></i> Employment Verification</a>
-                    <a href="../checks/education-check" class="dropdown-item"><i class="bi bi-mortarboard"></i> Education Verification</a>
-                    <a href="../checks/court-verification" class="dropdown-item"><i class="bi bi-shield-exclamation"></i> Court Record Verification</a>
-                    <a href="../checks/reference" class="dropdown-item"><i class="bi bi-people"></i> Reference Check</a>
-                    <a href="../checks/DIN-verification" class="dropdown-item"><i class="fa-regular fa-id-card"></i> DIN Verification</a>
-                    <a href="../checks/Directorship-check" class="dropdown-item"><i class="fa-regular fa-user"></i> Directorship</a>
+                    <a href="/checks/employment-verification" class="dropdown-item"><i class="bi bi-briefcase"></i> Employment Verification</a>
+                    <a href="/checks/education-verification" class="dropdown-item"><i class="bi bi-mortarboard"></i> Education Verification</a>
+                    <a href="/checks/court-record-verification" class="dropdown-item"><i class="bi bi-shield-exclamation"></i> Court Record Verification</a>
+                    <a href="/checks/reference-check" class="dropdown-item"><i class="bi bi-people"></i> Reference Check</a>
+                    <a href="/checks/din-verification" class="dropdown-item"><i class="fa-regular fa-id-card"></i> DIN Verification</a>
+                    <a href="/directorship-check" class="dropdown-item"><i class="fa-regular fa-user"></i> Directorship</a>
                   </div>
                   <div class="col-md-6">
                     <h6 class="dropdown-header">Specialized Checks</h6>
-                    <a href="../checks/global-check" class="dropdown-item"><i class="bi bi-globe"></i> Global Database Verification</a>
+                    <a href="/checks/global-database-verification" class="dropdown-item"><i class="bi bi-globe"></i> Global Database Verification</a>
                     <a href="../checks/credit-check" class="dropdown-item"><i class="bi bi-credit-card"></i> Credit Check</a>
                     <a href="../checks/gap-verification" class="dropdown-item"><i class="bi bi-calendar-x"></i> Gap Check</a>
-                    <a href="../checks/socialmeidaverification" class="dropdown-item"><i class="bi bi-share"></i> Social Media Verification</a>
-                    <a href="../checks/police-clearnce" class="dropdown-item"><i class="bi bi-shield-check"></i> Police Clearance</a>
+                    <a href="/checks/social-media-verification" class="dropdown-item"><i class="bi bi-share"></i> Social Media Verification</a>
+                    <a href="/checks/police-verification" class="dropdown-item"><i class="bi bi-shield-check"></i> Police Clearance</a>
                     <a href="../checks/drug-test" class="dropdown-item"><i class="bi bi-capsule"></i> Drug Test Screening</a>
-                    <a href="../checks/vendor" class="dropdown-item"><i class="fa-solid fa-magnifying-glass"></i> Vendor Due Diligence</a>
+                    <a href="/checks/vendor-due-diligence" class="dropdown-item"><i class="fa-solid fa-magnifying-glass"></i> Vendor Due Diligence</a>
                     <a href="../checks/passport-verification" class="dropdown-item"><i class="fa-solid fa-passport"></i> Passport Verification</a>
                   </div>
                 </div>
@@ -350,7 +371,7 @@
             <li class="nav-item dropdown">
               <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Products <span>&#9662;</span></a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="../industries/products/exitinterview"><i class="bi bi-box-arrow-right"></i> Exit Interviews</a></li>
+                <li><a class="dropdown-item" href="/products/exitinterview"><i class="bi bi-box-arrow-right"></i> Exit Interviews</a></li>
                 <li><a class="dropdown-item" href="../products/pm"><i class="bi bi-graph-up"></i> Psychometric</a></li>
               </ul>
             </li>
@@ -361,11 +382,11 @@
                 <li><a class="dropdown-item" href="../industries/healthcare"><i class="bi bi-heart-pulse"></i> Healthcare and Pharma</a></li>
                 <li><a class="dropdown-item" href="../industries/education"><i class="bi bi-book"></i> Education</a></li>
                 <li><a class="dropdown-item" href="../industries/manufacturing"><i class="bi bi-building-gear"></i> Manufacturing</a></li>
-                <li><a class="dropdown-item" href="../industries/IT-ITES"><i class="bi bi-laptop"></i> IT/ITeS</a></li>
-                <li><a class="dropdown-item" href="../industries/FMCG"><i class="bi bi-box"></i> FMCG</a></li>
-                <li><a class="dropdown-item" href="../industries/Logistics"><i class="bi bi-truck"></i> Logistics</a></li>
-                <li><a class="dropdown-item" href="../industries/Realestate-&-constructation"><i class="bi bi-house"></i> Real Estate &amp; Construction</a></li>
-                <li><a class="dropdown-item" href="../industries/Retail & E-commerce"><i class="bi bi-shop"></i> Retail &amp; E-commerce</a></li>
+                <li><a class="dropdown-item" href="/industries/it-ites"><i class="bi bi-laptop"></i> IT/ITeS</a></li>
+                <li><a class="dropdown-item" href="/industries/fmcg"><i class="bi bi-box"></i> FMCG</a></li>
+                <li><a class="dropdown-item" href="/industries/logistics"><i class="bi bi-truck"></i> Logistics</a></li>
+                <li><a class="dropdown-item" href="/industries/realestate-&-constructation"><i class="bi bi-house"></i> Real Estate &amp; Construction</a></li>
+                <li><a class="dropdown-item" href="/industries/retail-&-e-commerce"><i class="bi bi-shop"></i> Retail &amp; E-commerce</a></li>
                 <li><a class="dropdown-item" href="../industries/travel-industries"><i class="bi bi-airplane"></i> Travel and Hospitality</a></li>
                 <li><a class="dropdown-item" href="../industries/staffing"><i class="bi bi-person-workspace"></i> Staffing and Recruitment</a></li>
                 <li><a class="dropdown-item" href="../industries/telecom"><i class="bi bi-broadcast"></i> Telecom</a></li>
@@ -409,32 +430,32 @@
               </div>
               <ul class="dropdown-menu dropdown-menu-end" style="min-width: 180px">
                 <li>
-                  <a href="./countries/usa" class="dropdown-item country-option" data-country="USA" data-flag="🇺🇸">
+                  <a href="/countries/usa" class="dropdown-item country-option" data-country="USA" data-flag="🇺🇸">
                     <span class="country-flag">🇺🇸</span> USA
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item country-option" href="./countries/UAE" data-country="UAE" data-flag="🇦🇪">
+                  <a class="dropdown-item country-option" href="/countries/UAE" data-country="UAE" data-flag="🇦🇪">
                     <span class="country-flag">🇦🇪</span> UAE
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item country-option" href="./countries/aus" data-country="Australia" data-flag="🇦🇺">
+                  <a class="dropdown-item country-option" href="/countries/aus" data-country="Australia" data-flag="🇦🇺">
                     <span class="country-flag">🇦🇺</span> Australia
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item country-option" href="./countries/uk" data-country="UK" data-flag="🇬🇧">
+                  <a class="dropdown-item country-option" href="/countries/uk" data-country="UK" data-flag="🇬🇧">
                     <span class="country-flag">🇬🇧</span> UK
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item country-option" href="./countries/singapore" data-country="Singapore" data-flag="🇸🇬">
+                  <a class="dropdown-item country-option" href="/countries/singapore" data-country="Singapore" data-flag="🇸🇬">
                     <span class="country-flag">🇸🇬</span> Singapore
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item country-option" href="./countries/Ireland" data-country="India" data-flag="🇮🇪">
+                  <a class="dropdown-item country-option" href="/countries/Ireland" data-country="India" data-flag="🇮🇪">
                     <span class="country-flag">🇮🇪</span> Ireland
                   </a>
                 </li>
@@ -483,7 +504,7 @@
             <h1>Background Checks <span class="highlight">Built for Mumbai</span> Employers</h1>
             <p class="lead">Run DPDPA &amp; Maharashtra labour law-compliant background verification across Mumbai — Aadhaar KYC, EPFO/UAN validation, criminal record checks from Mumbai Police &amp; Bombay High Court, education attestation from University of Mumbai, IIT Bombay &amp; NMIMS, and inter-state migrant worker screening.</p>
             <div class="hero-buttons">
-              <a href="../Demo/demo.html" class="btn-hero-primary"><i class="bi bi-play-circle"></i> Get a Free Demo</a>
+              <a href="/demo/booking" class="btn-hero-primary"><i class="bi bi-play-circle"></i> Get a Free Demo</a>
               <a href="#services" class="btn-hero-secondary"><i class="bi bi-grid-3x3-gap"></i> View All Checks</a>
             </div>
             <div class="hero-trust"></div>
@@ -752,7 +773,7 @@
                 <span class="card-tag highlight"><i class="bi bi-star-fill"></i> IIT-B</span>
                 <span class="card-tag blue"><i class="bi bi-star-fill"></i> NMIMS</span>
               </div>
-              <a href="../checks/education-check" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/education-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6 reveal">
@@ -764,7 +785,7 @@
                 <span class="card-tag"><i class="bi bi-check-circle-fill"></i> BKC</span>
                 <span class="card-tag"><i class="bi bi-check-circle-fill"></i> BPO Belt</span>
               </div>
-              <a href="../checks/employment" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/employment-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6 reveal">
@@ -776,7 +797,7 @@
                 <span class="card-tag red"><i class="bi bi-exclamation-triangle-fill"></i> Critical</span>
                 <span class="card-tag"><i class="bi bi-check-circle-fill"></i> NCRB</span>
               </div>
-              <a href="../checks/court-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/court-record-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-6 reveal">
@@ -788,7 +809,7 @@
                 <span class="card-tag purple"><i class="bi bi-check-circle-fill"></i> EPFO</span>
                 <span class="card-tag"><i class="bi bi-check-circle-fill"></i> UAN</span>
               </div>
-              <a href="../checks/employment" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
+              <a href="/checks/employment-verification" class="card-nav-btn">Learn More <i class="bi bi-arrow-right"></i></a>
             </div>
           </div>
         </div>
@@ -817,7 +838,7 @@
               <i class="bi bi-laptop"></i>
               <h3>IT / ITeS</h3>
               <p>Andheri, Powai, Goregaon</p>
-              <a href="../industries/IT-ITES" class="card-nav-btn card-nav-btn-sm">Explore</a>
+              <a href="/industries/it-ites" class="card-nav-btn card-nav-btn-sm">Explore</a>
             </div>
           </div>
           <div class="col-lg-3 col-md-4 col-6 reveal">
@@ -841,7 +862,7 @@
               <i class="bi bi-truck"></i>
               <h3>Logistics &amp; Supply Chain</h3>
               <p>JNPT, Nhava Sheva</p>
-              <a href="../industries/Logistics" class="card-nav-btn card-nav-btn-sm">Explore</a>
+              <a href="/industries/logistics" class="card-nav-btn card-nav-btn-sm">Explore</a>
             </div>
           </div>
           <div class="col-lg-3 col-md-4 col-6 reveal">
@@ -849,7 +870,7 @@
               <i class="bi bi-shop"></i>
               <h3>Retail &amp; E-commerce</h3>
               <p>Across Mumbai</p>
-              <a href="../industries/Retail & E-commerce" class="card-nav-btn card-nav-btn-sm">Explore</a>
+              <a href="/industries/retail-&-e-commerce" class="card-nav-btn card-nav-btn-sm">Explore</a>
             </div>
           </div>
           <div class="col-lg-3 col-md-4 col-6 reveal">
@@ -857,7 +878,7 @@
               <i class="bi bi-house"></i>
               <h3>Real Estate &amp; Construction</h3>
               <p>Across MMR</p>
-              <a href="../industries/Realestate-&-constructation" class="card-nav-btn card-nav-btn-sm">Explore</a>
+              <a href="/industries/realestate-&-constructation" class="card-nav-btn card-nav-btn-sm">Explore</a>
             </div>
           </div>
           <div class="col-lg-3 col-md-4 col-6 reveal">
@@ -960,7 +981,7 @@
         <div class="cta-box reveal">
           <h2 class="section-title">Ready to Compliantly Verify Your Mumbai Workforce?</h2>
           <p class="section-desc mx-auto text-center" style="margin-bottom: 2rem;">Get a personalised demo of our DPDPA &amp; Maharashtra labour law-compliant background verification platform. See how 900+ employers trust Verifitech for their Mumbai hiring.</p>
-          <a href="../Demo/demo.html" class="btn-primary-custom"><i class="bi bi-play-circle"></i> Get a Free Demo</a>
+          <a href="/demo/booking" class="btn-primary-custom"><i class="bi bi-play-circle"></i> Get a Free Demo</a>
         </div>
       </div>
     </section>
@@ -1008,11 +1029,11 @@
               <h5 class="footer-heading">Solutions</h5>
               <ul class="footer-links">
                 <li><a href="../checks/id-verification">ID Verification</a></li>
-                <li><a href="../checks/education-check">Education Check</a></li>
-                <li><a href="../checks/employment">Employment Check</a></li>
-                <li><a href="../checks/court-verification">Court Record</a></li>
+                <li><a href="/checks/education-verification">Education Check</a></li>
+                <li><a href="/checks/employment-verification">Employment Check</a></li>
+                <li><a href="/checks/court-record-verification">Court Record</a></li>
                 <li><a href="../checks/address-verification.html">Address Check</a></li>
-                <li><a href="../checks/global-check">Global Database</a></li>
+                <li><a href="/checks/global-database-verification">Global Database</a></li>
               </ul>
             </div>
             <div class="col-lg-2 col-md-6">

@@ -7,26 +7,26 @@ Verifitech (Verifitech India Info Pvt Ltd) is a private company headquartered in
 ## Background Verification Checks
 
 - [ID Verification](https://verifitech.com/checks/id-verification): Verification of government-issued identity documents to confirm a candidate or customer is who they claim to be.
-- [Employment Verification](https://verifitech.com/checks/employment): Confirms past employers, designations, tenure and experience claims to catch fake or inflated experience.
-- [Education Verification](https://verifitech.com/checks/education-check): Verifies degrees, certificates, universities and institutions.
-- [Court Verification](https://verifitech.com/checks/court-verification): Searches court records for civil and criminal cases linked to a candidate or entity.
-- [Police Clearance](https://verifitech.com/checks/police-clearnce): Police verification and clearance checks for candidates and employees.
+- [Employment Verification](https://verifitech.com/checks/employment-verification): Confirms past employers, designations, tenure and experience claims to catch fake or inflated experience.
+- [Education Verification](https://verifitech.com/checks/education-verification): Verifies degrees, certificates, universities and institutions.
+- [Court Verification](https://verifitech.com/checks/court-record-verification): Searches court records for civil and criminal cases linked to a candidate or entity.
+- [Police Clearance](https://verifitech.com/checks/police-verification): Police verification and clearance checks for candidates and employees.
 - [Address Verification](https://verifitech.com/checks/address-verification): Physical and digital address verification to confirm residence and reduce fake-address risk.
-- [Reference Check](https://verifitech.com/checks/reference): Structured reference checks with previous employers and professional contacts.
+- [Reference Check](https://verifitech.com/checks/reference-check): Structured reference checks with previous employers and professional contacts.
 - [Credit Check](https://verifitech.com/checks/credit-check): Credit history verification for roles with financial responsibility and for lending and risk use cases.
 - [Gap Verification](https://verifitech.com/checks/gap-verification): Verifies and explains gaps in employment or education history.
-- [Directorship Check](https://verifitech.com/checks/Directorship-check): Checks whether a candidate or vendor holds directorships or has conflicting business interests.
-- [Social Media Verification](https://verifitech.com/checks/socialmeidaverification): Screens public social media presence for conduct and reputational risk.
+- [Directorship Check](https://verifitech.com/directorship-check): Checks whether a candidate or vendor holds directorships or has conflicting business interests.
+- [Social Media Verification](https://verifitech.com/checks/social-media-verification): Screens public social media presence for conduct and reputational risk.
 - [Passport Verification](https://verifitech.com/checks/passport-verification): Verifies passport details and validity.
 - [Drug Test](https://verifitech.com/checks/drug-test): Pre-employment and periodic drug screening.
-- [Global Check](https://verifitech.com/checks/global-check): International background screening for candidates with overseas history.
-- [Vendor Verification](https://verifitech.com/checks/vendor): Due diligence and screening of vendors and suppliers.
+- [Global Check](https://verifitech.com/checks/global-database-verification): International background screening for candidates with overseas history.
+- [Vendor Verification](https://verifitech.com/checks/vendor-due-diligence): Due diligence and screening of vendors and suppliers.
 
 ## Products and Technology
 
 - [Verification API](https://verifitech.com/products/api): API for integrating background verification into HRMS, ATS, onboarding and lending workflows.
-- [HRMS](https://verifitech.com/products/HRMS): Human resource management software from Verifitech.
-- [Document Management System (DMS)](https://verifitech.com/products/DMS): Secure storage and management of employee and verification documents.
+- [HRMS](https://verifitech.com/products/hrms): Human resource management software from Verifitech.
+- [Document Management System (DMS)](https://verifitech.com/products/dms): Secure storage and management of employee and verification documents.
 - [Performance Management](https://verifitech.com/products/pm): Tools for employee performance management.
 - [Exit Interview](https://verifitech.com/products/exitinterview): Exit interview and attrition-feedback solution.
 - [Psychometric Assessment](https://verifitech.com/tools/Psychometric.html): Psychometric tools for candidate and employee assessment.
@@ -35,14 +35,14 @@ Verifitech (Verifitech India Info Pvt Ltd) is a private company headquartered in
 ## Industries
 
 - [Banks and Financial Services](https://verifitech.com/industries/banks): Employee, borrower, address and credit verification for banks, NBFCs and financial institutions.
-- [IT and ITES](https://verifitech.com/industries/IT-ITES): Bulk hiring verification and audit-ready BGV files for IT services, BPO and ITES companies.
+- [IT and ITES](https://verifitech.com/industries/it-ites): Bulk hiring verification and audit-ready BGV files for IT services, BPO and ITES companies.
 - [Healthcare](https://verifitech.com/industries/healthcare): Verification of doctors, nurses, paramedics and support staff.
 - [Education](https://verifitech.com/industries/education): Background checks for teachers, faculty and staff in schools and colleges.
 - [Manufacturing](https://verifitech.com/industries/manufacturing): Workforce and contract labour verification for manufacturing and automobile companies.
-- [FMCG](https://verifitech.com/industries/FMCG): Sales force, distributor and vendor verification for FMCG companies.
-- [Logistics](https://verifitech.com/industries/Logistics): Driver, delivery and warehouse staff verification.
+- [FMCG](https://verifitech.com/industries/fmcg): Sales force, distributor and vendor verification for FMCG companies.
+- [Logistics](https://verifitech.com/industries/logistics): Driver, delivery and warehouse staff verification.
 - [Real Estate and Construction](https://verifitech.com/industries/Realestate%20&%20Construction.html): Verification for real estate, construction workforce and contractors.
-- [Retail and E-commerce](https://verifitech.com/industries/Retail%20&%20E-commerce): Background checks for retail staff, delivery partners and marketplace sellers.
+- [Retail and E-commerce](https://verifitech.com/industries/retail-&-e-commerce): Background checks for retail staff, delivery partners and marketplace sellers.
 - [Travel and Hospitality](https://verifitech.com/industries/travel-industries): Employee and partner verification for travel and hospitality businesses.
 - [Staffing](https://verifitech.com/industries/staffing): Candidate verification for staffing and recruitment agencies.
 - [Telecom](https://verifitech.com/industries/telecom): Employee and field-partner verification for telecom companies.
@@ -67,7 +67,7 @@ Verifitech (Verifitech India Info Pvt Ltd) is a private company headquartered in
 - [Partnership](https://verifitech.com/company/partnership): Partnership opportunities with Verifitech.
 - [Affiliate Program](https://verifitech.com/affilate/affilate): Affiliate and referral program.
 - [Contact](https://verifitech.com/contact/contact): Contact details and enquiry form.
-- [Book a Demo](https://verifitech.com/Demo/booking): Schedule a product demo.
+- [Book a Demo](https://verifitech.com/demo/booking): Schedule a product demo.
 
 ## Help Center
 
@@ -80,7 +80,7 @@ Verifitech (Verifitech India Info Pvt Ltd) is a private company headquartered in
 
 - [Privacy Policy](https://verifitech.com/Privacy-policy-pages/privacypolicy): How personal and candidate data is collected and used.
 - [Disclaimer](https://verifitech.com/Privacy-policy-pages/disclaimer): Website disclaimer.
-- [Terms and Conditions](https://verifitech.com/Privacy-policy-pages/terms%20-and%20-conditions): Terms of use for Verifitech services.
+- [Terms and Conditions](https://verifitech.com/Privacy-policy-pages/terms-and-conditions): Terms of use for Verifitech services.
 
 ## Contact
 

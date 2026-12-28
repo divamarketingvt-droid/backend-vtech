@@ -308,8 +308,8 @@
         .fstep p{font-size:14px;color:var(--body);max-width:250px;margin:8px auto 0}
         .flow-close{text-align:center;margin-top:60px;font:700 clamp(1.25rem,2.6vw,1.9rem) var(--disp);color:var(--ink)}
         .flow-close em{font-style:normal;color:var(--teal-d);border-bottom:3px solid var(--teal-l)}
-        @media(max-width:1024px){.flow{grid-template-columns:1fr 1fr;row-gap:38px}.fstep:nth-child(2)::after{display:none}}
-        @media(max-width:640px){.flow{grid-template-columns:1fr}.fstep::after{display:none}.fstep p{max-width:320px}}
+        @media(max-width:1024px){.flow{grid-template-columns:1fr 1fr;row-gap:38px}.flow .fstep::after{display:block}.flow .fstep:nth-child(2n)::after,.flow .fstep:last-child::after{display:none}}
+        @media(max-width:640px){.flow{grid-template-columns:1fr}.flow .fstep::after{display:none}.fstep p{max-width:320px}}
 
         /* ================= SEC · DEMO (DARK) ================= */
         .demo{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 90% -10%,rgba(15,176,168,.28) 0%,transparent 60%),var(--navy)}

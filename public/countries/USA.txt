@@ -8,25 +8,23 @@
     <meta
       name="description"
       content="FCRA-compliant background checks across all 50 states — criminal, employment, education, E-Verify & drug screening. 24-48hr turnaround."
-    /><link rel="canonical" href="https://verifitech.com/us/background-screening" />
-    <link rel="alternate" hreflang="en-us" href="https://verifitech.com/us/background-
-screening" /><link rel="alternate" hreflang="en-gb"
-href="https://verifitech.com/uk/background-screening" /><link rel="alternate"
-hreflang="en-ae" href="https://verifitech.com/ae/background-screening" /><link
-rel="alternate" hreflang="en-au" href="https://verifitech.com/au/background-screening"
-/><link rel="alternate" hreflang="en-sg" href="https://verifitech.com/sg/background-
-screening" /><link rel="alternate" hreflang="en-ie"
+    /><link rel="canonical" href="https://verifitech.com/countries/usa" />
+    <link rel="alternate" hreflang="en-us" href="https://verifitech.com/countries/usa" /><link rel="alternate" hreflang="en-gb"
+href="https://verifitech.com/countries/uk" /><link rel="alternate"
+hreflang="en-ae" href="https://verifitech.com/countries/UAE" /><link
+rel="alternate" hreflang="en-au" href="https://verifitech.com/countries/aus"
+/><link rel="alternate" hreflang="en-sg" href="https://verifitech.com/countries/singapore" /><link rel="alternate" hreflang="en-ie"
  
-href="https://verifitech.com/ie/background-screening" /><link rel="alternate"
+href="https://verifitech.com/countries/Ireland" /><link rel="alternate"
 hreflang="en-in" href="https://verifitech.com/index" /><link rel="alternate" hreflang="x-
 default" href="https://verifitech.com/index" />
  <meta property="og:title" content="FCRA-Compliant Background Screening Services in
 the USA | Verifitech" /><meta property="og:description" content="Run background
 checks across all 50 US states — criminal, employment, E-Verify, I-9, and drug screening.
 24–48hr turnaround." /><meta property="og:url"
-content="https://verifitech.com/us/background-screening" /><meta property="og:type"
+content="https://verifitech.com/countries/usa" /><meta property="og:type"
 content="website" /><meta property="og:image"
-content="https://verifitech.com/assets/us-og-image.jpg" /><meta name="twitter:card"
+content="https://verifitech.com/verifitech-og-banner.jpg" /><meta name="twitter:card"
 content="summary_large_image" /><meta name="twitter:title" content="FCRA-
 Compliant Background Screening in the USA | Verifitech" />
  
@@ -36,9 +34,9 @@ Compliant Background Screening in the USA | Verifitech" />
 the USA | Verifitech" /><meta property="og:description" content="Run background
 checks across all 50 US states — criminal, employment, E-Verify, I-9, and drug screening.
 24–48hr turnaround." /><meta property="og:url"
-content="https://verifitech.com/us/background-screening" /><meta property="og:type"
+content="https://verifitech.com/countries/usa" /><meta property="og:type"
 content="website" /><meta property="og:image"
-content="https://verifitech.com/assets/us-og-image.jpg" /><meta name="twitter:card"
+content="https://verifitech.com/verifitech-og-banner.jpg" /><meta name="twitter:card"
 content="summary_large_image" /><meta name="twitter:title" content="FCRA-
 Compliant Background Screening in the USA | Verifitech" />
     <script type="application/ld+json">{  "@context": "https://schema.org",  "@type":
@@ -73,7 +71,7 @@ and work authorization checks across 200 plus countries."      }    }  ]}</scrip
     <script type="application/ld+json">{  "@context": "https://schema.org",  "@type":
 "BreadcrumbList",  "itemListElement": [    {      "@type": "ListItem",      "position": 1,      
 "name": "Home",      "item": "https://verifitech.com"    },    {      "@type": "ListItem",      
-"position": 2,      "name": "Countries",      "item": "https://verifitech.com/countries/"    },    {      
+"position": 2,      "name": "Countries",      "item": "https://verifitech.com/countries/usa"    },    {      
 "@type": "ListItem",      "position": 3,      "name": "USA Background Screening",      "item":
 "https://verifitech.com/countries/usa.html"    }  ]}</script>
  

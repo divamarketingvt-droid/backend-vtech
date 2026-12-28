@@ -103,6 +103,32 @@ site-header .country-flag { font-size: 1.2rem; }
 }
 @media (min-width: 992px) {
   site-header .navbar-collapse { align-items: center; }
+  site-header .nav-link { white-space: nowrap; }
+}
+/* Small laptops (992-1199px): the full menu is wider than Bootstrap's 960px
+   container, which cut off the Contact button. Use the full width and tighten it. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  site-header .navbar > .container { max-width: 100%; padding-left: 1rem; padding-right: 1rem; }
+  site-header .navbar-brand { margin-right: 0.5rem; }
+  site-header .navbar-brand img { width: 125px; }
+  site-header .nav-link { margin: 0 0.1rem; padding: 2rem 0.4rem !important; font-size: 0.84rem; }
+  site-header .btn-login { padding: 6px 14px; margin: 8px 4px 8px 8px; font-size: 0.85rem; }
+  site-header .btn-sales { padding: 0.5rem 0.95rem; margin-left: 0.35rem; font-size: 0.85rem; }
+  site-header .country-selector { margin-left: 0.4rem; padding: 0.45rem; }
+  site-header #current-country { display: none; }   /* flag only */
+}
+/* Page-wide phone fix (this header loads on almost every page): Bootstrap's wide
+   gutters (g-5 = 3rem) make rows 12px wider than the screen on phones, which caused
+   sideways scrolling. Use the normal 1.5rem gutter below 576px only. */
+@media (max-width: 575.98px) {
+  .row.g-5, .row.gx-5 { --bs-gutter-x: 1.5rem; }
+}
+/* Laptops (1200-1399px): the 1140px container was ~30px too narrow for the country selector */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  site-header .navbar > .container { max-width: 100%; padding-left: 1.5rem; padding-right: 1.5rem; }
+  site-header .nav-link { margin: 0 0.3rem; }
+  site-header .btn-sales { margin-left: 0.6rem; }
+  site-header .country-selector { margin-left: 0.6rem; }
 }
 `;
 

@@ -1333,6 +1333,31 @@
             .back-top { bottom: 18px; right: 18px; width: 44px; height: 44px; }
         }
     </style>
+<style id="phone-responsive-fix">
+/* Phone layout fix: stop this page scrolling sideways on small screens */
+@media (max-width:575.98px){.row.g-5,.row.gx-5{--bs-gutter-x:1.5rem}}
+</style>
+<style id="nav-responsive-fix">
+/* Small laptops: the full menu is wider than Bootstrap's container; use full width and tighten it */
+@media (min-width: 992px) { nav.navbar .nav-link { white-space: nowrap; } }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  nav.navbar > .container { max-width: 100%; padding-left: 1rem; padding-right: 1rem; }
+  nav.navbar .navbar-brand { margin-right: .5rem; }
+  nav.navbar .navbar-brand img { width: 125px !important; height: auto !important; max-height: 50px; }
+  nav.navbar .nav-link { margin: 0 .1rem !important; padding-left: .4rem !important; padding-right: .4rem !important; font-size: .84rem; }
+  nav.navbar .btn-login { padding: 6px 14px; margin: 8px 4px 8px 8px; font-size: .85rem; }
+  nav.navbar .btn-sales { padding: .5rem .95rem; margin-left: .35rem; font-size: .85rem; }
+  nav.navbar .country-selector { margin-left: .4rem; padding: .45rem; }
+  nav.navbar #current-country { display: none; }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  nav.navbar > .container { max-width: 100%; padding-left: 1.5rem; padding-right: 1.5rem; }
+  nav.navbar .navbar-brand img { width: 150px !important; height: auto !important; max-height: 60px; }
+  nav.navbar .nav-link { margin: 0 .3rem !important; }
+  nav.navbar .btn-sales { margin-left: .6rem; }
+  nav.navbar .country-selector { margin-left: .6rem; }
+}
+</style>
 </head>
 <body>
 
@@ -1342,7 +1367,7 @@
     <!-- ══════════ NAVBAR ══════════
          LOGO SPOT #1 — Navbar (top-left).
          Replace the text brand below with:
-         <img src="assets/verifitech-logo.svg" alt="Verifitech Group" style="height:42px;">
+         <img src="/assets/logos/verifitech-logo.svg" alt="Verifitech Group" style="height:42px;">
          (or a combined Verifitech + Mint lockup, height ~40–44px) -->
       <!-- ============================================
          NAVIGATION (Section 5 — All URL fixes applied)
@@ -1397,34 +1422,34 @@
                     >
                       <i class="bi bi-geo-alt"></i> Address Verification
                     </a>
-                    <a href="../checks/employment" class="dropdown-item">
+                    <a href="/checks/employment-verification" class="dropdown-item">
                       <i class="bi bi-briefcase"></i> Employment Verification
                     </a>
                     <!-- 5.3: education check → education-check -->
                     <a
-                      href="../checks/education-check"
+                      href="/checks/education-verification"
                       class="dropdown-item"
                     >
                       <i class="bi bi-mortarboard"></i> Education Verification
                     </a>
                     <!-- 5.3: court verification → court-verification -->
                     <a
-                      href="../checks/court-verification"
+                      href="/checks/court-record-verification"
                       class="dropdown-item"
                     >
                       <i class="bi bi-shield-exclamation"></i> Court Record
                       Verification
                     </a>
                     <!-- 5.3: reference → reference -->
-                    <a href="../checks/reference" class="dropdown-item">
+                    <a href="/checks/reference-check" class="dropdown-item">
                       <i class="bi bi-people"></i> Reference Check
                     </a>
-                    <a href="../checks/DIN-verification" class="dropdown-item">
+                    <a href="/checks/din-verification" class="dropdown-item">
                       <i class="fa-regular fa-id-card"></i> DIN Verification
                     </a>
                     <!-- 5.3: Directorship check → directorship-check -->
                     <a
-                      href="../checks/Directorship-check.html"
+                      href="/directorship-check"
                       class="dropdown-item"
                     >
                       <i class="fa-regular fa-user"></i> Directorship
@@ -1433,7 +1458,7 @@
                   <div class="col-md-6">
                     <h6 class="dropdown-header">Specialized Checks</h6>
                     <!-- 5.3: global database → global-database -->
-                    <a href="../checks/global-check.html" class="dropdown-item">
+                    <a href="/checks/global-database-verification" class="dropdown-item">
                       <i class="bi bi-globe"></i> Global Database Verification
                     </a>
                     <!-- 5.3: credit check → credit-check -->
@@ -1449,14 +1474,14 @@
                     </a>
                     <!-- 5.3: socialmeidaverification → social-media-verification -->
                     <a
-                      href="../checks/socialmediaverification"
+                      href="/checks/social-media-verification"
                       class="dropdown-item"
                     >
                       <i class="bi bi-share"></i> Social Media Verification
                     </a>
                     <!-- 5.3: police clearnce → police-clearance -->
                     <a
-                      href="../checks/police-clearance"
+                      href="/checks/police-verification"
                       class="dropdown-item"
                     >
                       <i class="bi bi-shield-check"></i> Police Clearance
@@ -1466,7 +1491,7 @@
                       <i class="bi bi-capsule"></i> Drug Test Screening
                     </a>
                     <!-- 5.3: "Vendor Digillencs" → "Vendor Due Diligence" -->
-                    <a class="dropdown-item" href="../checks/vendor">
+                    <a class="dropdown-item" href="/checks/vendor-due-diligence">
                       <i class="fa-solid fa-magnifying-glass"></i> Vendor Due
                       Diligence
                     </a>
@@ -1507,12 +1532,12 @@
                   </a>
                 </li>
                  <li>
-                                <a class="dropdown-item" href="../products/HRMS">
+                                <a class="dropdown-item" href="/products/hrms">
                                   <i class="bi bi-laptop"></i>
                                   HRMS
                                 </a>
 
-                                <a class="dropdown-item" href="../products/DMS">
+                                <a class="dropdown-item" href="/products/dms">
                    
                                   <i class="fa-regular fa-file"></i> DMS
                                 </a>
@@ -1533,7 +1558,7 @@
               >
               <ul class="dropdown-menu">
                 <li>
-                  <a class="dropdown-item" href="../industries/IT-ITES">
+                  <a class="dropdown-item" href="/industries/it-ites">
                     <i class="bi bi-laptop"></i> IT & ITES
                   </a>
                 </li>
@@ -1548,7 +1573,7 @@
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item" href="../industries/Logistics">
+                  <a class="dropdown-item" href="/industries/logistics">
                     <i class="bi bi-truck"></i> Logistics & Mobility
                   </a>
                 </li>
@@ -1583,7 +1608,7 @@
                   </a>
                 </li>
                 <li>
-                  <a class="dropdown-item" href="../industries/FMCG">
+                  <a class="dropdown-item" href="/industries/fmcg">
                     <i class="bi bi-box"></i> FMCG
                   </a>
                 </li>
@@ -1591,7 +1616,7 @@
                 <li>
                   <a
                     class="dropdown-item"
-                    href="../industries/Realestate-&-constructation"
+                    href="/industries/realestate-&-constructation"
                   >
                     <i class="bi bi-house"></i> Real Estate & Construction
                   </a>
@@ -1600,7 +1625,7 @@
                 <li>
                   <a
                     class="dropdown-item"
-                    href="../industries/Retail & E-commerce"
+                    href="/industries/retail-&-e-commerce"
                   >
                     <i class="bi bi-shop"></i> Retail & E-commerce
                   </a>
@@ -2022,7 +2047,7 @@
                         <p>Verifitech checks identity, education, employment and criminal records — MoHRE and PDPL compliant, every time.</p>
                         <div class="card-brand">
                             <!-- LOGO SPOT #4b — Mini Verifitech logo (white version) on the "Verify" card. -->
-                            <img class="logo-img" src="assets/verifitech-logo-white.svg" alt="Verifitech">
+                            <img class="logo-img" src="/assets/logos/verifitech-logo-white.svg" alt="Verifitech">
                             <i class="bi bi-shield-check logo-fallback mini-logo"></i>
                             <span>Powered by Verifitech</span>
                         </div>
@@ -2435,9 +2460,9 @@
               <ul class="footer-links">
                 <li><a href="../checks/id-verification.html">ID Verification</a></li>
                 <li><a href="../checks/address-verification.html">Address Verification</a></li>
-                <li><a href="../checks/employment.html">Employment Check</a></li>
-                <li><a href="../checks/education-check.html">Education Check</a></li>
-                <li><a href="../checks/criminal-check.html">Criminal Check</a></li>
+                <li><a href="/checks/employment-verification">Employment Check</a></li>
+                <li><a href="/checks/education-verification">Education Check</a></li>
+                <li><a href="/checks/court-record-verification">Criminal Check</a></li>
               </ul>
             </div>
 
@@ -2445,11 +2470,11 @@
             <div class="col-lg-2 col-md-4">
               <h5 class="footer-heading">Industries</h5>
               <ul class="footer-links">
-                <li><a href="../industries/lp-banks.html">BFSI</a></li>
-                <li><a href="../industries/lpi-healthcare.html">Healthcare</a></li>
-                <li><a href="../industries/lpi-IT-ITES.html">IT / ITES</a></li>
-                <li><a href="../industries/lpi-manufacturing.html">Manufacturing</a></li>
-                <li><a href="../industries/lpi-staffing.html">Staffing</a></li>
+                <li><a href="/industries/banks">BFSI</a></li>
+                <li><a href="/industries/healthcare">Healthcare</a></li>
+                <li><a href="/industries/it-ites">IT / ITES</a></li>
+                <li><a href="/industries/manufacturing">Manufacturing</a></li>
+                <li><a href="/industries/staffing">Staffing</a></li>
               </ul>
             </div>
 

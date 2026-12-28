@@ -9,19 +9,19 @@
        <priority>1.0000</priority>
   </url>
   <url>
-       <loc>https://www.verifitech.com/checks/employment</loc>
+       <loc>https://www.verifitech.com/checks/employment-verification</loc>
        <lastmod>2026-08-08T07:06:49+00:00</lastmod>
        <changefreq>daily</changefreq>
        <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://www.verifitech.com/checks/education-check</loc>
+       <loc>https://www.verifitech.com/checks/education-verification</loc>
        <lastmod>2026-08-08T07:06:49+00:00</lastmod>
        <changefreq>daily</changefreq>
        <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://www.verifitech.com/checks/reference</loc>
+       <loc>https://www.verifitech.com/checks/reference-check</loc>
        <lastmod>2026-08-08T07:06:49+00:00</lastmod>
        <changefreq>daily</changefreq>
        <priority>0.8000</priority>
@@ -39,19 +39,19 @@
        <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://www.verifitech.com/checks/socialmeidaverification</loc>
+       <loc>https://www.verifitech.com/checks/social-media-verification</loc>
        <lastmod>2026-08-08T07:06:49+00:00</lastmod>
        <changefreq>daily</changefreq>
        <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://www.verifitech.com/checks/police-clearnce</loc>
+       <loc>https://www.verifitech.com/checks/police-verification</loc>
        <lastmod>2026-08-08T07:06:49+00:00</lastmod>
        <changefreq>daily</changefreq>
        <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://www.verifitech.com/checks/vendor</loc>
+       <loc>https://www.verifitech.com/checks/vendor-due-diligence</loc>
        <lastmod>2026-08-08T07:06:49+00:00</lastmod>
        <changefreq>daily</changefreq>
        <priority>0.8000</priority>
@@ -63,7 +63,7 @@
        <priority>0.8000</priority>
   </url>
   <url>
-       <loc>https://www.verifitech.com/checks/Directorship-check.html</loc>
+       <loc>https://www.verifitech.com/directorship-check</loc>
        <lastmod>2026-08-08T07:06:49+00:00</lastmod>
        <changefreq>daily</changefreq>
        <priority>0.6400</priority>
@@ -74,220 +74,4 @@
        <changefreq>daily</changefreq>
        <priority>0.6400</priority>
   </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/Directorship-check</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/id-verification.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/employment.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/education-check.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/gap-verification.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/socialmeidaverification.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/police-clearnce.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/vendor.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/passport-verification.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.5120</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-id%20verification</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-employment</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-education%20check</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-refernce</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/LP-Directorship%20check</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-credit%20check</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-gap%20verification</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-socialmeidaverification</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-police%20clearnce</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-passport%20verification</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.4096</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-id-verification</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-education-check</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-reference</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-credit-check</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-gap-verification</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-passport-verification</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-police-clearnce</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-id%20verification.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-employment.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-education%20check.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-refernce.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/LP-Directorship%20check.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-credit%20check.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-gap%20verification.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-socialmeidaverification.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-police%20clearnce.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-  <url>
-       <loc>https://www.verifitech.com/checks/lp-passport%20verification.html</loc>
-       <lastmod>2026-08-08T07:06:49+00:00</lastmod>
-       <changefreq>daily</changefreq>
-       <priority>0.3277</priority>
-  </url>
-</urlset>
+  </urlset>
