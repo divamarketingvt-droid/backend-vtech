@@ -415,4 +415,16 @@ site-header .country-flag { font-size: 1.2rem; }
       document.head.appendChild(s);
     }
   })();
+
+  // New Year tag, confetti, fireworks and cursor: only fetched 27 December - 7 January
+  // (or with ?newyear=1); not loaded at all on other dates.
+  (function () {
+    var d = new Date(), n = (d.getMonth() + 1) * 100 + d.getDate();
+    if (n >= 1227 || n <= 107 || /[?&]newyear=1\b/.test(location.search)) {
+      var s = document.createElement("script");
+      s.src = new URL("components/site-newyear.js?v=24", SITE_ROOT).href;   // bump v= after editing so browsers fetch the new file
+      s.defer = true;
+      document.head.appendChild(s);
+    }
+  })();
 })();
