@@ -1,9 +1,8 @@
 /*
- * Verifitech — New Year theme: Happy New Year tag, confetti and fireworks
+ * Verifitech — New Year theme: Happy New Year tag, confetti and cursor
  * --------------------------------------------------------
  *  - A gold "Happy New Year" tag hanging below the header, under the logo
  *  - A short confetti shower when the page opens, then a light drizzle
- *  - Fireworks: a short opening show, then a single rocket every few seconds
  *  - A gold arrow cursor, a lit sparkler over links and buttons, and a small
  *    trail of gold sparks (mouse users only; touch screens are unaffected)
  *
@@ -12,7 +11,7 @@
  * with no code change needed.
  *
  * Preview on any other date by adding ?newyear=1 to a page URL.
- * Visitors who prefer reduced motion get the tag without animation, and no confetti or fireworks.
+ * Visitors who prefer reduced motion get the tag without animation, and no confetti or cursor trail.
  */
 (function () {
   if (window.__vfNewYear) return;
@@ -263,48 +262,13 @@
     }
     window.__vfBurst = function (x, y) { if (running) pop(x, y); };
 
-    /* ---- Fireworks (drawn on the same canvas) ---- */
-    var rockets = [], sparks = [];
-    var OPENING = 7;                                          // rockets in the opening show
-    var launched = 0, nextRocket = 0.6;                       // seconds until the next launch
-    function launch() {
-      var x = W * (0.12 + Math.random() * 0.76), top = H * (0.16 + Math.random() * 0.28);
-      var rise = 1 + Math.random() * 0.3;                     // seconds to reach the top
-      rockets.push({ x: x, y: H + 10, x0: x, dx: (Math.random() - 0.5) * 80, top: top, t: 0, rise: rise,
-                     c: SPARK[(Math.random() * SPARK.length) | 0] });
-    }
-    function explode(x, y, c) {
-      var n = mobile() ? 36 : 64, size = mobile() ? 170 : 270;
-      var c2 = SPARK[(Math.random() * SPARK.length) | 0], ring = Math.random() < 0.3;
-      for (var i = 0; i < n; i++) {
-        var a = (i / n) * 6.283 + Math.random() * 0.1;
-        var v = size * (ring ? 0.95 + Math.random() * 0.1 : 0.25 + Math.random() * 0.85);
-        sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: i % 3 ? c : c2,
-                      age: 0, life: 1.2 + Math.random() * 0.7 });
-      }
-    }
-    function fireworks(dt) {
-      // no launches while the cookie banner covers the page; the show carries on once it is answered
-      var banner = document.getElementById("cookieBanner");
-      if (!(banner && banner.classList.contains("active"))) nextRocket -= dt;
-      if (nextRocket <= 0) {
-        launch(); launched++;
-        nextRocket = launched < OPENING ? 0.5 + Math.random() * 0.6 : 5 + Math.random() * 4;
-      }
-      var i;
+    /* ---- Gold sparks behind the mouse (drawn on the same canvas) ---- */
+    var sparks = [];
+    function drawSparks(dt) {
       ctx.save();
       ctx.lineCap = "round";
-      for (i = rockets.length - 1; i >= 0; i--) {
-        var r = rockets[i], px = r.x, py = r.y;
-        r.t += dt;
-        var k = Math.min(r.t / r.rise, 1), e = 1 - (1 - k) * (1 - k);   // slows down near the top
-        r.x = r.x0 + r.dx * e; r.y = H + 10 + (r.top - H - 10) * e;
-        ctx.globalAlpha = 0.9; ctx.strokeStyle = r.c; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(px - (r.x - px) * 2, py - (r.y - py) * 2); ctx.lineTo(r.x, r.y); ctx.stroke();
-        if (k === 1) { rockets.splice(i, 1); explode(r.x, r.y, r.c); }
-      }
       var slow = Math.pow(0.16, dt);
-      for (i = sparks.length - 1; i >= 0; i--) {
+      for (var i = sparks.length - 1; i >= 0; i--) {
         var s = sparks[i];
         s.age += dt;
         if (s.age >= s.life) { sparks.splice(i, 1); continue; }
@@ -343,7 +307,7 @@
       if (drizzle > 0.35 && bits.length < keep) { drizzle = 0; bits.push(piece(Math.random() * W, -12, (Math.random() - 0.5) * 20, 35 + Math.random() * 30)); }
 
       ctx.clearRect(0, 0, W, H);
-      fireworks(dt);
+      drawSparks(dt);
       var drag = Math.pow(0.35, dt);
       for (var i = bits.length - 1; i >= 0; i--) {
         var b = bits[i];
